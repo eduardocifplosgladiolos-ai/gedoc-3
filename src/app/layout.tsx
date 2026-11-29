@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={inter.variable}>
-      <body className="bg-[#F8F8F6] text-zinc-900 antialiased font-sans min-h-screen">
+    <html lang="es" className={`${inter.variable} dark`} suppressHydrationWarning>
+      <body className="bg-[#F8F8F6] text-zinc-900 dark:bg-[#111318] dark:text-zinc-100 antialiased font-sans min-h-screen transition-colors selection:bg-blue-500/30">
         {children}
       </body>
     </html>

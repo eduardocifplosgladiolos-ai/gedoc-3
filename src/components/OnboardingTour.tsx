@@ -17,6 +17,7 @@ const STORAGE_KEY = "gedoc3_onboarding_seen_v1";
 
 interface Props {
   open: boolean;
+  theme?: "dark" | "light";
   onClose: () => void;
 }
 
@@ -85,7 +86,7 @@ export function markOnboardingSeen(): void {
   }
 }
 
-export function OnboardingTour({ open, onClose }: Props) {
+export function OnboardingTour({ open, theme = "dark", onClose }: Props) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -125,22 +126,22 @@ export function OnboardingTour({ open, onClose }: Props) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="onboarding-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/50 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
     >
-      <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl">
+      <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-[#181B22] dark:shadow-black/60">
         {/* Top bar */}
-        <div className="flex items-center justify-between border-b border-zinc-100 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-zinc-100 px-6 py-4 dark:border-zinc-800">
           <div className="flex items-center gap-2.5">
             <img
-              src="/logo-gladiolos.jpg"
+              src={theme === "dark" ? "/logo-gladiolos-dark.png" : "/logo-gladiolos.jpg"}
               alt="CIFP Los Gladiolos"
               className="h-7 w-auto object-contain"
             />
-            <span className="h-5 w-px bg-zinc-200" aria-hidden="true" />
-            <span className="inline-flex h-6 items-center justify-center rounded bg-zinc-900 px-1.5 text-[11px] font-semibold text-white">
+            <span className="h-5 w-px bg-zinc-200 dark:bg-zinc-800" aria-hidden="true" />
+            <span className="inline-flex h-6 items-center justify-center rounded bg-zinc-900 px-1.5 text-[11px] font-semibold text-white dark:border dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300">
               GD3
             </span>
-            <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-800">
+            <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-800 dark:bg-blue-950/70 dark:text-blue-300">
               {slide.badge}
             </span>
           </div>
@@ -148,7 +149,7 @@ export function OnboardingTour({ open, onClose }: Props) {
             type="button"
             onClick={handleFinish}
             aria-label="Cerrar tutorial"
-            className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700 focus-visible:outline-2 focus-visible:outline-blue-600"
+            className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700 focus-visible:outline-2 focus-visible:outline-blue-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
           >
             <X className="h-4 w-4" />
           </button>
@@ -156,19 +157,19 @@ export function OnboardingTour({ open, onClose }: Props) {
 
         {/* Content */}
         <div className="px-6 py-6">
-          <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+          <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:border dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400">
             <Icon className="h-5 w-5" />
           </div>
-          <h2 id="onboarding-title" className="mt-4 text-lg font-semibold text-zinc-900">
+          <h2 id="onboarding-title" className="mt-4 text-lg font-semibold text-zinc-900 dark:text-zinc-100">
             {slide.title}
           </h2>
-          <p className="mt-0.5 text-xs font-medium text-zinc-500">{slide.subtitle}</p>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-700">{slide.body}</p>
+          <p className="mt-0.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">{slide.subtitle}</p>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{slide.body}</p>
 
-          <ul className="mt-4 space-y-2 rounded-xl border border-zinc-100 bg-zinc-50 p-3.5 text-xs text-zinc-700">
+          <ul className="mt-4 space-y-2 rounded-xl border border-zinc-100 bg-zinc-50 p-3.5 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#12151C] dark:text-zinc-300">
             {slide.tips.map((tip) => (
               <li key={tip} className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                 <span>{tip}</span>
               </li>
             ))}
@@ -176,7 +177,7 @@ export function OnboardingTour({ open, onClose }: Props) {
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t border-zinc-100 bg-zinc-50/70 px-6 py-4">
+        <div className="flex items-center justify-between border-t border-zinc-100 bg-zinc-50/70 px-6 py-4 dark:border-zinc-800 dark:bg-[#14171E]">
           <div className="flex items-center gap-1.5" aria-label={`Paso ${index + 1} de ${SLIDES.length}`}>
             {SLIDES.map((s, i) => (
               <button
@@ -185,7 +186,9 @@ export function OnboardingTour({ open, onClose }: Props) {
                 onClick={() => setIndex(i)}
                 aria-label={`Ir al paso ${i + 1}`}
                 className={`h-2 rounded-full transition-all ${
-                  i === index ? "w-6 bg-zinc-900" : "w-2 bg-zinc-300 hover:bg-zinc-400"
+                  i === index
+                    ? "w-6 bg-blue-600 dark:bg-blue-500"
+                    : "w-2 bg-zinc-300 hover:bg-zinc-400 dark:bg-zinc-700 dark:hover:bg-zinc-600"
                 }`}
               />
             ))}
@@ -196,7 +199,7 @@ export function OnboardingTour({ open, onClose }: Props) {
               <button
                 type="button"
                 onClick={() => setIndex((i) => Math.max(0, i - 1))}
-                className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50"
+                className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-700 dark:bg-[#1C202A] dark:text-zinc-200 dark:hover:bg-zinc-800"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Anterior
@@ -205,7 +208,7 @@ export function OnboardingTour({ open, onClose }: Props) {
               <button
                 type="button"
                 onClick={handleFinish}
-                className="rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-500 transition hover:text-zinc-800"
+                className="rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-500 transition hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
               >
                 Saltar
               </button>
@@ -215,7 +218,7 @@ export function OnboardingTour({ open, onClose }: Props) {
               <button
                 type="button"
                 onClick={() => setIndex((i) => Math.min(SLIDES.length - 1, i + 1))}
-                className="inline-flex items-center gap-1 rounded-lg bg-zinc-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-zinc-800"
+                className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-500"
               >
                 Siguiente
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -224,7 +227,7 @@ export function OnboardingTour({ open, onClose }: Props) {
               <button
                 type="button"
                 onClick={handleFinish}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-800"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-500"
               >
                 <FileText className="h-3.5 w-3.5" />
                 Empezar ahora

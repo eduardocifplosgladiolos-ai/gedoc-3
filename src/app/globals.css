@@ -1,10 +1,162 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 :focus-visible {
-  outline: 2px solid #1d4ed8;
+  outline: 2px solid #3b82f6;
   outline-offset: 2px;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #111318;
+  color: #f4f4f5;
+}
+
+html.dark select option {
+  background-color: #181b22;
+  color: #f4f4f5;
+}
+
+/* Refined dark-slate surface & typography mapping for step forms */
+html.dark main section .bg-white {
+  background-color: #181b22;
+}
+
+html.dark main section .bg-zinc-50 {
+  background-color: #12151c;
+}
+
+html.dark main section .bg-zinc-100 {
+  background-color: #20242e;
+}
+
+html.dark main section .border-zinc-200 {
+  border-color: #272c38;
+}
+
+html.dark main section .border-zinc-100 {
+  border-color: #20242e;
+}
+
+html.dark main section .border-zinc-300 {
+  border-color: #343b4c;
+}
+
+html.dark main section .text-zinc-900 {
+  color: #f4f4f5;
+}
+
+html.dark main section .text-zinc-800 {
+  color: #e4e4e7;
+}
+
+html.dark main section .text-zinc-700 {
+  color: #d4d4d8;
+}
+
+html.dark main section .text-zinc-600 {
+  color: #a1a1aa;
+}
+
+html.dark main section .text-zinc-500 {
+  color: #9ca3af;
+}
+
+html.dark main section .hover\:bg-zinc-50:hover {
+  background-color: #20242e;
+}
+
+html.dark main section .hover\:bg-zinc-100:hover {
+  background-color: #272c38;
+}
+
+html.dark main section .hover\:border-zinc-400:hover {
+  border-color: #4b5563;
+}
+
+html.dark main section .bg-blue-50 {
+  background-color: rgba(30, 58, 138, 0.28);
+}
+
+html.dark main section .border-blue-200 {
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+html.dark main section .text-blue-900,
+html.dark main section .text-blue-800 {
+  color: #bfdbfe;
+}
+
+html.dark main section .text-blue-700 {
+  color: #60a5fa;
+}
+
+html.dark main section .bg-emerald-50,
+html.dark main section .bg-emerald-50\/40 {
+  background-color: rgba(6, 78, 59, 0.32);
+}
+
+html.dark main section .border-emerald-200,
+html.dark main section .border-emerald-300 {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+html.dark main section .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.2);
+}
+
+html.dark main section .text-emerald-900,
+html.dark main section .text-emerald-800 {
+  color: #6ee7b7;
+}
+
+html.dark main section .bg-amber-50 {
+  background-color: rgba(120, 53, 15, 0.3);
+}
+
+html.dark main section .border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+html.dark main section .text-amber-900,
+html.dark main section .text-amber-800 {
+  color: #fcd34d;
+}
+
+html.dark main section .bg-red-50 {
+  background-color: rgba(127, 29, 29, 0.32);
+}
+
+html.dark main section .border-red-200 {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+html.dark main section .text-red-900,
+html.dark main section .text-red-800,
+html.dark main section .text-red-700 {
+  color: #fca5a5;
+}
+
+html.dark main section input:not([type="checkbox"]):not([type="radio"]),
+html.dark main section select,
+html.dark main section textarea {
+  background-color: #12151c;
+  color: #f4f4f5;
+  border-color: #343b4c;
+}
+
+html.dark main section .bg-zinc-900 {
+  background-color: #2563eb;
+}
+
+html.dark main section .bg-zinc-900:hover {
+  background-color: #3b82f6;
 }
