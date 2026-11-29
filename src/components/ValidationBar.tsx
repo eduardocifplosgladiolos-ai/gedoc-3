@@ -20,15 +20,23 @@ export function ValidationBar({ validation, moduleAcronym, schoolYear, onOpenTut
   return (
     <div className="sticky top-0 z-20 border-b border-zinc-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-7 items-center justify-center rounded-md bg-zinc-900 px-2 text-xs font-semibold tracking-tight text-white">
-            GD3
-          </span>
-          <div>
-            <p className="text-sm font-semibold leading-tight text-zinc-900">
-              GeDoc 3.0 · {moduleAcronym} · {schoolYear}
-            </p>
-            <p className="text-xs text-zinc-500">Gestión Docente 3.0 · PC.01-POC.02 F1 · CIFP Los Gladiolos</p>
+        <div className="flex items-center gap-3">
+          <img
+            src="/logo-gladiolos.jpg"
+            alt="CIFP Los Gladiolos"
+            className="h-9 w-auto shrink-0 object-contain"
+          />
+          <span className="hidden h-7 w-px bg-zinc-200 sm:inline-block" aria-hidden="true" />
+          <div className="flex items-center gap-2">
+            <span className="inline-flex h-6 items-center justify-center rounded-md bg-zinc-900 px-1.5 text-[11px] font-semibold tracking-tight text-white">
+              GD3
+            </span>
+            <div>
+              <p className="text-sm font-semibold leading-tight text-zinc-900">
+                GeDoc 3.0 · {moduleAcronym} · {schoolYear}
+              </p>
+              <p className="text-xs text-zinc-500">Gestión Docente 3.0 · PC.01-POC.02 F1</p>
+            </div>
           </div>
         </div>
 

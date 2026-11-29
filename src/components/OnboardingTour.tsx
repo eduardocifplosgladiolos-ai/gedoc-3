@@ -130,7 +130,13 @@ export function OnboardingTour({ open, onClose }: Props) {
       <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl">
         {/* Top bar */}
         <div className="flex items-center justify-between border-b border-zinc-100 px-6 py-4">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/logo-gladiolos.jpg"
+              alt="CIFP Los Gladiolos"
+              className="h-7 w-auto object-contain"
+            />
+            <span className="h-5 w-px bg-zinc-200" aria-hidden="true" />
             <span className="inline-flex h-6 items-center justify-center rounded bg-zinc-900 px-1.5 text-[11px] font-semibold text-white">
               GD3
             </span>
