@@ -1,0 +1,448 @@
+{
+  "id": "rsa-0857",
+  "family": "Sanidad",
+  "cycleShort": "CFGS Prótesis Dentales",
+  "code": "0857",
+  "acronym": "RSA",
+  "name": "Restauraciones y estructuras metálicas sobre prótesis fija",
+  "cycle": "2º CFGS TÉCNICO EN PRÓTESIS DENTALES (DUAL)",
+  "level": "2GS",
+  "defaultWeeklyHours": 8,
+  "defaultCenterHours": 140,
+  "defaultDualHours": 83,
+  "competenceUnit": "UC2091_3: Diseñar, preparar, elaborar, fabricar y reparar restauraciones y estructuras metálicas para la elaboración de prótesis dentales de metal-cerámica y/o metal-resina fijas.",
+  "competencies": [
+    "d) Diseñar prótesis dentofaciales, aparatos de ortodoncia y férulas oclusales adaptadas a las características anatomofuncionales del modelo, ajustándose a la prescripción facultativa.",
+    "e) Preparar equipos y materiales siguiendo instrucciones técnicas y planes de mantenimiento.",
+    "f) Elaborar y fabricar prótesis dentofaciales, aparatos de ortodoncia y férulas oclusales, aplicando los procedimientos normalizados de trabajo y manejando con destreza los equipos, útiles y herramientas.",
+    "g) Verificar los elementos de los productos protésicos, aparatos de ortodoncia y férulas oclusales, detectando los fallos e identificando las medidas de corrección.",
+    "h) Reparar prótesis dentofaciales, aparatos de ortodoncia y férulas oclusales, identificando las características del producto y las alteraciones presentadas.",
+    "i) Informar sobre el uso y mantenimiento de las prótesis dentofaciales, aparatos de ortodoncia y férulas oclusales, relacionando sus características y funciones.",
+    "j) Obtener el precio final de los productos protésicos, aparatos de ortodoncia y férulas oclusales, estimando costes.",
+    "k) Adaptarse a las nuevas situaciones laborales, manteniendo actualizados los conocimientos científicos, técnicos y tecnológicos relativos a su entorno profesional, gestionando su formación y los recursos existentes en el aprendizaje a lo largo de la vida y utilizando las tecnologías de la información y la comunicación.",
+    "l) Resolver situaciones, problemas o contingencias con iniciativa y autonomía en el ámbito de su competencia, con creatividad, innovación y espíritu de mejora en el trabajo personal y en el de los miembros del equipo.",
+    "m) Organizar y coordinar equipos de trabajo con responsabilidad, supervisando el desarrollo del mismo, manteniendo relaciones fluidas y asumiendo el liderazgo, así como aportando soluciones a los conflictos grupales que se presenten.",
+    "n) Comunicarse con sus iguales, superiores, clientes y personas bajo su responsabilidad, utilizando vías eficaces de comunicación, transmitiendo la información o conocimientos adecuados y respetando la autonomía y competencia de las personas que intervienen en el ámbito de su trabajo.",
+    "ñ) Generar entornos seguros en el desarrollo de su trabajo y el de su equipo, supervisando y aplicando los procedimientos de prevención de riesgos laborales y ambientales, de acuerdo con lo establecido por la normativa y los objetivos de la empresa.",
+    "o) Supervisar y aplicar procedimientos de gestión de calidad, de accesibilidad universal y de «diseño para todos», en las actividades profesionales incluidas en los procesos de producción o prestación de servicios.",
+    "q) Ejercer sus derechos y cumplir con las obligaciones derivadas de su actividad profesional, de acuerdo con lo establecido en la legislación vigente, participando activamente en la vida económica, social y cultural."
+  ],
+  "objectives": [
+    "c) Aplicar técnicas de compra y de gestión de almacén de equipos, materiales e instrumental, para gestionar la adquisición, almacenamiento y reposición de los mismos.",
+    "d) Identificar/relacionar las variables de la prescripción facultativa y de las características anatomofuncionales, para diseñar prótesis dentofaciales.",
+    "e) Identificar características técnicas y condiciones de mantenimiento, para preparar equipos y materiales.",
+    "f) Seleccionar procedimientos de trabajo y protocolos para elaborar y fabricar prótesis dentofaciales, aparatos de ortodoncia y férulas oclusales.",
+    "g) Analizar el proceso de elaboración de prótesis dentofaciales, aparatos de ortodoncia y férulas oclusales, identificando y manipulando equipos, materiales e instrumental para su elaboración.",
+    "h) Identificar anomalías y medidas de corrección en los componentes de los productos protésicos, aparatos de ortodoncia y férulas oclusales, para su verificación.",
+    "j) Analizar los costes del proceso de diseño y elaboración de los productos protésicos, aparatos de ortodoncia y férulas oclusales, para obtener el precio final.",
+    "k) Describir las características, funciones y requerimientos de mantenimiento de las prótesis dentofaciales, aparatos de ortodoncia y férulas oclusales, para informar sobre el uso y conservación de los mismos.",
+    "l) Analizar y utilizar los recursos y oportunidades de aprendizaje relacionados con la evolución científica, tecnológica y organizativa del sector y las tecnologías de la información y la comunicación, para mantener el espíritu de actualización y adaptarse a nuevas situaciones laborales y personales.",
+    "n) Tomar decisiones de forma fundamentada, analizando las variables implicadas, integrando saberes de distinto ámbito y aceptando los riesgos y la posibilidad de equivocación en las mismas, para afrontar y resolver distintas situaciones, problemas o contingencias.",
+    "ñ) Desarrollar técnicas de liderazgo, motivación, supervisión y comunicación en contextos de trabajo en grupo para facilitar la organización y coordinación de equipos de trabajo.",
+    "o) Aplicar estrategias y técnicas de comunicación, adaptándose a los contenidos que se van a transmitir, a la finalidad y a las características de los receptores, para asegurar la eficacia en los procesos de comunicación."
+  ],
+  "ras": [
+    {
+      "number": 1,
+      "title": "Obtiene muñones individualizados, interpretando procedimientos de elaboración.",
+      "ces": [
+        {
+          "letter": "a",
+          "text": "Se han diferenciado los sistemas de individualización de modelos."
+        },
+        {
+          "letter": "b",
+          "text": "Se ha preparado el material e instrumental."
+        },
+        {
+          "letter": "c",
+          "text": "Se ha vaciado la impresión y se ha recortado el modelo."
+        },
+        {
+          "letter": "d",
+          "text": "Se han colocado los pins en las piezas necesarias."
+        },
+        {
+          "letter": "e",
+          "text": "Se ha aplicado el separador de escayola, se ha comprobado la estabilidad y se ha zocalado el modelo con las diferentes técnicas."
+        },
+        {
+          "letter": "f",
+          "text": "Se han diferenciado los distintos tipos de tallados."
+        },
+        {
+          "letter": "g",
+          "text": "Se ha segueteado el modelo, se ha rebajado el troquel hasta el margen del tallado y se ha aplicado la laca espaciadora."
+        },
+        {
+          "letter": "h",
+          "text": "Se ha comprobado que los muñones individualizados reproducen la posición en el modelo."
+        },
+        {
+          "letter": "i",
+          "text": "Se han montado las arcadas en el articulador, permitiendo el acceso a los muñones desmontables."
+        },
+        {
+          "letter": "j",
+          "text": "Se han cumplido los criterios de calidad en cada paso del procedimiento."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Obtiene la estructura en cera, identificando las técnicas de encerado.",
+      "ces": [
+        {
+          "letter": "a",
+          "text": "Se ha seleccionado el instrumental y las ceras."
+        },
+        {
+          "letter": "b",
+          "text": "Se ha aplicado al muñón y piezas de contacto el separador de cera."
+        },
+        {
+          "letter": "c",
+          "text": "Se han identificado las características de la estructura que hay que confeccionar en metal."
+        },
+        {
+          "letter": "d",
+          "text": "Se han aplicado los procedimientos relativos a las técnicas de adición e inmersión."
+        },
+        {
+          "letter": "e",
+          "text": "Se han modelado las distintas piezas dentarias en cera, respetando la forma y el grosor."
+        },
+        {
+          "letter": "f",
+          "text": "Se ha comprobado el ajuste en el modelo y se ha realizado el ribete por la cara palatina."
+        },
+        {
+          "letter": "g",
+          "text": "Se ha comprobado en el articulador la relación con el antagonista."
+        },
+        {
+          "letter": "h",
+          "text": "Se ha valorado el orden y limpieza tanto en las fases del proceso como en la presentación del producto."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Prepara las estructuras enceradas para el colado, seleccionando las fases del proceso.",
+      "ces": [
+        {
+          "letter": "a",
+          "text": "Se han incorporado los bebederos de calibre y longitud precisa y en su posición."
+        },
+        {
+          "letter": "b",
+          "text": "Se ha elegido el cilindro para las estructuras que se van a colar."
+        },
+        {
+          "letter": "c",
+          "text": "Se ha preparado el cilindro, colocando los bebederos en el formador del crisol y tratando la superficie interna del cilindro."
+        },
+        {
+          "letter": "d",
+          "text": "Se ha realizado la técnica para eliminar la tensión superficial."
+        },
+        {
+          "letter": "e",
+          "text": "Se han reconocido los tipos de revestimientos y sus proporciones, así como los tiempos de fraguado."
+        },
+        {
+          "letter": "f",
+          "text": "Se ha realizado el proceso de inclusión en revestimiento."
+        },
+        {
+          "letter": "g",
+          "text": "Se ha calculado la cantidad de metal necesaria para colar."
+        },
+        {
+          "letter": "h",
+          "text": "Se ha efectuado todo el proceso en tiempo y forma."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Obtiene el negativo de la estructura, identificando la técnica de la cera perdida.",
+      "ces": [
+        {
+          "letter": "a",
+          "text": "Se han programado los hornos de precalentamiento."
+        },
+        {
+          "letter": "b",
+          "text": "Se ha programado el depurador de humos."
+        },
+        {
+          "letter": "c",
+          "text": "Se han reconocido las distintas fases y tiempos del calentamiento."
+        },
+        {
+          "letter": "d",
+          "text": "Se ha preparado el cilindro y se ha colocado en el horno."
+        },
+        {
+          "letter": "e",
+          "text": "Se ha controlado el tiempo del cilindro en el horno según el tamaño."
+        },
+        {
+          "letter": "f",
+          "text": "Se ha aplicado el protocolo de ubicación de equipos."
+        },
+        {
+          "letter": "g",
+          "text": "Se ha comprobado la integridad del cilindro."
+        },
+        {
+          "letter": "h",
+          "text": "Se han utilizado los guantes ignífugos y las gafas de protección."
+        },
+        {
+          "letter": "i",
+          "text": "Se han realizado los procedimientos con orden y método."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Obtiene la restauración o estructura metálica modelada, interpretando las técnicas de colado.",
+      "ces": [
+        {
+          "letter": "a",
+          "text": "Se han reconocido los tipos de máquinas de fusión y de colado."
+        },
+        {
+          "letter": "b",
+          "text": "Se han reconocido los metales utilizados y sus temperaturas de fusión."
+        },
+        {
+          "letter": "c",
+          "text": "Se ha retirado el cilindro del horno y se ha colocado en la máquina utilizada."
+        },
+        {
+          "letter": "d",
+          "text": "Se han diferenciado los distintos tipos de crisoles y se ha colocado la cantidad del metal calculado."
+        },
+        {
+          "letter": "e",
+          "text": "Se ha realizado la técnica de colado, siguiendo pautas de temperatura de fusión y tiempo."
+        },
+        {
+          "letter": "f",
+          "text": "Se ha recuperado la estructura, eliminando el revestimiento y arenando y recortando bebederos."
+        },
+        {
+          "letter": "g",
+          "text": "Se ha realizado el repasado, pulido y abrillantado."
+        },
+        {
+          "letter": "h",
+          "text": "Se ha verificado el calibre y el ajuste de la estructura."
+        },
+        {
+          "letter": "i",
+          "text": "Se han utilizado los EPI necesarios en las fases del proceso."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Obtiene la estructura mecanizada, utilizando programas de diseño asistido por ordenador CAD:CAM y sistemas de mecanizado manual.",
+      "ces": [
+        {
+          "letter": "a",
+          "text": "Se ha diferenciado el proceso de mecanizado de la estructura."
+        },
+        {
+          "letter": "b",
+          "text": "Se han acondicionado las piezas pilares, aliviando las zonas retentivas."
+        },
+        {
+          "letter": "c",
+          "text": "Se ha escaneado el modelo y se ha diseñado la estructura por ordenador."
+        },
+        {
+          "letter": "d",
+          "text": "Se han procesado los datos y se han transmitido a la máquina fresadora."
+        },
+        {
+          "letter": "e",
+          "text": "Se han seleccionado los bloques de material para el fresado."
+        },
+        {
+          "letter": "f",
+          "text": "Se ha realizado el fresado manual en la copiadora-fresadora."
+        },
+        {
+          "letter": "g",
+          "text": "Se ha sinterizado el producto."
+        },
+        {
+          "letter": "h",
+          "text": "Se ha comprobado el ajuste de las restauraciones sobre el modelo maestro."
+        },
+        {
+          "letter": "i",
+          "text": "Se han realizado y archivado copias de seguridad de los programas de diseño asistido por ordenador."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Obtiene estructuras metálicas, interpretando los sistemas de galvanoformación.",
+      "ces": [
+        {
+          "letter": "a",
+          "text": "Se han valorado las ventajas e inconvenientes del sistema de galvanoformación."
+        },
+        {
+          "letter": "b",
+          "text": "Se ha descrito el proceso electrolítico."
+        },
+        {
+          "letter": "c",
+          "text": "Se han definido las características de los metales para esta técnica."
+        },
+        {
+          "letter": "d",
+          "text": "Se ha duplicado el muñón para la electrólisis."
+        },
+        {
+          "letter": "e",
+          "text": "Se ha aplicado la laca de plata para el proceso electrolítico."
+        },
+        {
+          "letter": "f",
+          "text": "Se ha verificado el grosor obtenido."
+        },
+        {
+          "letter": "g",
+          "text": "Se ha valorado la organización y la gestión en la realización de las tareas del proceso productivo."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Cumple las normas de prevención de riesgos laborales y de protección ambiental, identificando los riesgos asociados y las medidas y equipos para prevenirlos.",
+      "ces": [
+        {
+          "letter": "a",
+          "text": "Se han identificado los riesgos y el nivel de peligrosidad que supone la manipulación de los materiales, el instrumental y los aparatos del taller."
+        },
+        {
+          "letter": "b",
+          "text": "Se han descrito las medidas de seguridad y de protección personal y colectiva que se deben adoptar en la ejecución de operaciones en el área de la prótesis dental."
+        },
+        {
+          "letter": "c",
+          "text": "Se han identificado las causas más frecuentes de accidentes en la manipulación de materiales, instrumental y equipos de trabajo."
+        },
+        {
+          "letter": "d",
+          "text": "Se ha valorado el orden y la limpieza de instalaciones y equipos como primer factor de prevención de riesgos."
+        },
+        {
+          "letter": "e",
+          "text": "Se han clasificado los residuos generados para su retirada selectiva."
+        },
+        {
+          "letter": "f",
+          "text": "Se ha cumplido la normativa de prevención de riesgos laborales y de protección ambiental en las operaciones realizadas."
+        }
+      ]
+    }
+  ],
+  "basicContents": [
+    {
+      "block": "Obtención de muñones individualizados",
+      "items": [
+        "El yeso.",
+        "Vaciado de las impresiones.",
+        "Preparación de muñones.",
+        "Tipos de pins.",
+        "Tipos de tallados.",
+        "Técnica de metalizado de muñones."
+      ]
+    },
+    {
+      "block": "Obtención de la estructura de cera",
+      "items": [
+        "Materiales e instrumental utilizado.",
+        "Características y manipulación de las ceras de modelado.",
+        "Principios básicos para la confección de un patrón de cera.",
+        "Técnicas de modelado.",
+        "Técnicas de encerado.",
+        "Acabado y pulido de la cera.",
+        "Puntos de contacto."
+      ]
+    },
+    {
+      "block": "Preparación de las estructuras para el colado",
+      "items": [
+        "Bebederos y respiraderos.",
+        "Cilindros.",
+        "Revestimientos."
+      ]
+    },
+    {
+      "block": "Obtención del negativo de la estructura",
+      "items": [
+        "Expansión térmica.",
+        "Pautas de precalentamiento.",
+        "Tipos de hornos.",
+        "Técnica de la cera perdida.",
+        "Colocación de los cilindros."
+      ]
+    },
+    {
+      "block": "Obtención de la restauración o estructura metálica modelada",
+      "items": [
+        "Equipamiento para el colado.",
+        "Tipos y composición de las aleaciones."
+      ]
+    },
+    {
+      "block": "Obtención de estructuras mecanizadas",
+      "items": [
+        "Características de las aplicaciones de los sistemas CAD: CAM.",
+        "Equipos y medios para la mecanización por ordenador.",
+        "Sistemas y máquinas de fresado.",
+        "Sinterización.",
+        "Materiales utilizados para realizar estructuras mecanizadas."
+      ]
+    },
+    {
+      "block": "Obtención de estructuras metálicas de oro y plata",
+      "items": [
+        "Aplicaciones de la técnica de galvanoformación.",
+        "Técnica de electrodeposición."
+      ]
+    },
+    {
+      "block": "Aplicación de normas de prevención de riesgos laborales y protección ambiental",
+      "items": [
+        "Identificación de riesgos.",
+        "Determinación de las medidas de prevención de riesgos laborales.",
+        "Normativa de prevención de riesgos laborales en prótesis dental.",
+        "Factores y situaciones de riesgo.",
+        "Factores físicos del entorno de trabajo.",
+        "Factores químicos del entorno de trabajo.",
+        "Sistemas de seguridad aplicados a las máquinas y equipos.",
+        "Seguridad en el taller de prótesis.",
+        "Medios y equipos de protección individual.",
+        "Prevención y protección colectiva.",
+        "Normativa reguladora de la gestión de residuos.",
+        "Clasificación y almacenamiento de residuos.",
+        "Tratamiento y recogida de residuos.",
+        "Cumplimiento de la normativa de prevención de riesgos laborales.",
+        "Cumplimiento de la normativa de protección ambiental.",
+        "Métodos y normas de orden y limpieza.",
+        "Compromiso ético con los valores de conservación y defensa del patrimonio ambiental y cultural de la sociedad.",
+        "Gestión ambiental."
+      ]
+    }
+  ]
+}

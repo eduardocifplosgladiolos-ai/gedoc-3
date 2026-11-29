@@ -1,0 +1,54 @@
+{
+  "centerName": "CIFP Los Gladiolos",
+  "editionLabel": "Edición: 3",
+  "editionDate": "Fecha: Septiembre 2025",
+  "adaptationsText": [
+    "Como criterio general en la valoración de las adaptaciones de acceso al currículo para el alumnado que las precise, se tendrá en cuenta su capacidad funcional, necesaria para realizar las tareas de su futuro puesto de trabajo, debiendo ser compatibles sus limitaciones con las funciones que se requieren para el desempeño profesional completo.",
+    "Teniendo en cuenta lo anterior, las adaptaciones individuales de acceso al currículo las realizará el equipo docente coordinado por el tutor o tutora (PC.02-POC.02 F1: Adaptaciones de acceso al currículo. Anexo Programación), asesorado por el Departamento correspondiente y, si fuera necesario, por el Departamento de Información y Orientación Profesional.",
+    "No podrán modificarse o desaparecer Objetivos, Resultados de Aprendizaje o Criterios de evaluación necesarios para el logro de la Competencia General del Título. Se realizará, como mínimo, un seguimiento trimestral de la evolución de las medidas acordadas."
+  ],
+  "methodologyText": [
+    "Dado que el módulo tiene un carácter eminentemente procedimental, el adecuado aprovechamiento de la estancia en empresa requiere que el alumnado adquiera destreza en los procedimientos básicos en el aula-taller.",
+    "Cada práctica estará precedida por la exposición del profesorado de los objetivos, materiales, técnicas y procedimientos, apoyándose en recursos TIC, demostraciones y seguimiento continuo del cumplimiento de las normas de PRL y gestión de residuos.",
+    "El alumnado elaborará un cuaderno de prácticas como registro razonado de las actividades realizadas y como instrumento de evaluación y seguimiento."
+  ],
+  "extraordinaryText": [
+    "En caso de causas excepcionales o requerimientos de las autoridades educativas (estado de emergencia/confinamiento), podrá reducirse la presencialidad y aumentar la formación online cumplimentando el PC01-POC02.F3 (Ed.2).",
+    "Ante situaciones de temperaturas extremas, en el CIFP Los Gladiolos se aplicará el Protocolo de actuación en el ámbito educativo ante situaciones de altas temperaturas del centro, siguiendo las pautas del Gobierno de Canarias."
+  ],
+  "dualAccessTemplate": {
+    "academicCriteria": "Para que el alumnado pueda acceder a la formación en empresa (FEOE/DUAL) deberá tener superada la {{KEY_EVAL}} evaluación de los módulos procedimentales llave, {{KEY_MODULES}}, así como la formación básica en prevención de riesgos laborales ({{PRL_UNIT}}) y las prácticas básicas de seguridad del aula-taller. Será el equipo educativo quien determine si puede incorporarse a la empresa el alumnado con actividades o contenidos no superados del bloque previo a la FEOE.",
+    "objectiveCriteria": "Asimismo, el equipo educativo, mediante decisión motivada recogida en acta, podrá aplazar o condicionar el acceso a la empresa de aquel alumnado que presente causas objetivas que comprometan el desarrollo seguro de la estancia: incumplimiento reiterado de las normas de seguridad, higiene y prevención de riesgos laborales en el aula-taller; faltas de asistencia o impuntualidad reiterada debidamente registradas en Pincel Ekade; o falta sistemática de realización de las prácticas básicas previas necesarias para trabajar con seguridad en un entorno profesional.",
+    "absencesText": "Se permitirán como máximo 4 jornadas de faltas justificadas durante el periodo de formación en la empresa, que deberán ser recuperadas en los días fijados por el equipo educativo y la empresa justo antes de la evaluación final. Dependiendo de las necesidades de la empresa, será posible también recuperar esas horas durante las jornadas dentro del periodo de formación, no superando en ningún caso las 8 horas diarias ni las 40 horas semanales.",
+    "keyModulesCondition": "El alumnado que no pueda acceder a la empresa desde el inicio del período FEOE/DUAL por no haber superado la {{KEY_EVAL}} evaluación de uno o más de los módulos llave (o la formación básica en PRL) deberá recuperar las partes pendientes e incorporarse lo antes posible. Las horas perdidas podrá recuperarlas progresivamente sumando de 1 a 2 horas diarias según disponibilidad de la empresa, sin superar en ningún caso las 8 horas diarias ni las 40 horas semanales. Si la incorporación tardía no permitiera completar las horas antes del cierre de la FEOE ({{FEOE_END}}), el equipo educativo determinará la solución correspondiente.",
+    "lossEvalCondition": "El alumnado que, cumpliendo todos los requisitos de acceso a la empresa, haya perdido el derecho a la evaluación continua en cualquiera de los módulos accederá a la empresa desde el inicio de la formación dual cumpliendo el calendario establecido. Sin embargo, la realización de las actividades de la guía formativa no supondrá la superación de los CE duales: para superar el módulo deberá examinarse de todos los CE correspondientes (incluidos los duales) en la prueba extraordinaria de pérdida de evaluación continua, que se celebrará en la semana del {{LOSS_WEEK}}.",
+    "accidentCondition": "El alumnado que, cumpliendo los requisitos de acceso, sufra por causa sobrevenida un accidente o enfermedad que impida el desarrollo de su formación y, por tanto, la consecución de las actividades de la guía formativa, accederá a la empresa cuando el motivo causante se haya resuelto, pudiendo recuperar horas (+1 a 2 h/día sin superar 8 h diarias ni 40 h semanales). Si no fuera posible completar las horas antes de {{FEOE_END}}, el equipo educativo acordará con la empresa el ajuste oportuno.",
+    "clarificationNote": "NOTA ACLARATORIA: estas y cualquier otra situación que pudiera darse a lo largo del curso podrá ser matizada por parte del equipo educativo, que valorará conjuntamente las particularidades de cada caso."
+  },
+  "recoveryText": [
+    "Aquel alumnado que en la evaluación no supere las pruebas objetivas tendrá la oportunidad de recuperar cada prueba objetiva una sola vez. Excepcionalmente, antes de la evaluación final, el profesorado podrá considerar la recuperación de actividades pendientes.",
+    "Las pruebas objetivas de recuperación serán similares a las realizadas en la evaluación, con una puntuación máxima de 10 puntos.",
+    "Solo se considerará justificada la falta de asistencia a una prueba objetiva cuando se acredite documentalmente causa justificada."
+  ],
+  "lossContinuousEvalText": [
+    "El alumnado que hubiera perdido la evaluación continua tendrá derecho a realizar una prueba extraordinaria de evaluación antes de la sesión de evaluación final (semana del {{LOSS_WEEK}}). Dicha prueba reflejará todos los resultados de aprendizaje y criterios de evaluación del módulo, por lo que en ningún caso será de contenidos mínimos.",
+    "Constará de dos partes diferenciadas —una prueba teórica (50 %, máx. 5 puntos) y una prueba práctica (50 %, máx. 5 puntos)— siendo necesario superar el 50 % de cada parte para obtener calificación positiva."
+  ],
+  "pdEvaluationText": [
+    "Al final de cada curso escolar, los departamentos tendrán en cuenta los informes trimestrales de seguimiento (temporalización correcta de UTs y adecuación de actividades de enseñanza-aprendizaje y evaluación) así como los resultados de la encuesta de satisfacción del alumnado del centro (ítems 24, 25, 26 y 29)."
+  ],
+  "values": [
+    { "number": 1, "title": "Fomentar la convivencia democrática y participativa, educación para la paz y solidaridad." },
+    { "number": 2, "title": "Asegurar la no discriminación, igualdad entre mujeres y hombres e interculturalidad." },
+    { "number": 3, "title": "Promover hábitos de vida saludable." },
+    { "number": 4, "title": "Promover el buen uso de las nuevas tecnologías." },
+    { "number": 5, "title": "Educar en el respeto al medio ambiente, el desarrollo sostenible y el consumo responsable." }
+  ],
+  "networks": [
+    { "number": 1, "title": "Eje Temático 1: COMUNICACIÓN LINGÜÍSTICA, BIBLIOTECAS ESCOLARES Y RADIOS ESCOLARES." },
+    { "number": 2, "title": "Eje Temático 2: CIENCIA, TECNOLOGÍA, INGENIERÍA, CREATIVIDAD Y MATEMÁTICAS (STEAM)." },
+    { "number": 3, "title": "Eje Temático 3: PROMOCIÓN DE LA SALUD Y LA EDUCACIÓN EMOCIONAL." },
+    { "number": 4, "title": "Eje Temático 4: EDUCACIÓN AMBIENTAL Y SOSTENIBILIDAD." },
+    { "number": 5, "title": "Eje Temático 5: ARTE, ACCIÓN CULTURAL Y COOPERACIÓN." }
+  ]
+}

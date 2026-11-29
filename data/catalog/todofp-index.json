@@ -1,0 +1,22 @@
+{
+  "description": "Índice oficial de Reales Decretos de Títulos de FP del CIFP Los Gladiolos (BOE / TodoFP) para sincronizar bajo demanda con 'npm run sync:todofp'.",
+  "titles": [
+    { "boeId": "BOE-A-2011-19603", "label": "CFGS Prótesis Dentales" },
+    { "boeId": "BOE-A-2013-13162", "label": "CFGS Ortoprótesis y Productos de Apoyo" },
+    { "boeId": "BOE-A-2014-10067", "label": "CFGS Higiene Bucodental" },
+    { "boeId": "BOE-A-2014-10068", "label": "CFGS Laboratorio Clínico y Biomédico" },
+    { "boeId": "BOE-A-2014-10066", "label": "CFGS Imagen para el Diagnóstico y Medicina Nuclear" },
+    { "boeId": "BOE-A-2014-10064", "label": "CFGS Anatomía Patológica y Citodiagnóstico" },
+    { "boeId": "BOE-A-2014-10118", "label": "CFGS Documentación y Administración Sanitarias" },
+    { "boeId": "BOE-A-2014-10122", "label": "CFGS Radioterapia y Dosimetría" },
+    { "boeId": "BOE-A-2008-645", "label": "CFGS Audiología Protésica" },
+    { "boeId": "BOE-A-2008-818", "label": "CFGM Farmacia y Parafarmacia" },
+    { "boeId": "BOE-A-2007-20202", "label": "CFGM Emergencias Sanitarias" },
+    { "boeId": "BOE-A-2013-13163", "label": "CFGS Coordinación de Emergencias y Protección Civil" },
+    { "boeId": "BOE-A-2011-6230", "label": "CFGS Educación y Control Ambiental" },
+    { "boeId": "BOE-A-2011-19686", "label": "CFGM Atención a Personas en Situación de Dependencia" },
+    { "boeId": "BOE-A-2007-20201", "label": "CFGS Educación Infantil" },
+    { "boeId": "BOE-A-2012-10862", "label": "CFGS Integración Social" },
+    { "boeId": "BOE-A-2013-13159", "label": "CFGS Promoción de Igualdad de Género" }
+  ]
+}

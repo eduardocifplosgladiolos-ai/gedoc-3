@@ -1,0 +1,32 @@
+import JSZip from "jszip";
+import { describe, expect, it } from "vitest";
+import { getCalendar, getCenterDefaults, getCurriculumById } from "@/lib/catalog";
+import { generatePdOdt } from "@/lib/odt/generate-pd-odt";
+import { createPresetDraft } from "@/lib/validator";
+
+describe("LibreOffice ODT generator & custom evaluation instruments", () => {
+  it("generates a valid .odt with uncompressed mimetype, 3 header logos, Arial font and custom instruments", async () => {
+    const draft = createPresetDraft("rsa-0857");
+    draft.units[1].evaluationItems = [
+      { id: "e1", label: "Prueba práctica de taller", weight: 6 },
+      { id: "e2", label: "Rúbrica de producto", weight: 4 },
+    ];
+    const cur = getCurriculumById("rsa-0857")!;
+    const buf = await generatePdOdt(draft, cur, getCalendar(), getCenterDefaults());
+
+    const zip = await JSZip.loadAsync(buf);
+    const mimetype = await zip.file("mimetype")!.async("string");
+    const stylesXml = await zip.file("styles.xml")!.async("string");
+    const contentXml = await zip.file("content.xml")!.async("string");
+
+    expect(mimetype).toBe("application/vnd.oasis.opendocument.text");
+    expect(zip.file("Pictures/logo1.png")).toBeTruthy();
+    expect(zip.file("Pictures/logo2.png")).toBeTruthy();
+    expect(zip.file("Pictures/logo3.jpg")).toBeTruthy();
+    expect(stylesXml).toContain("PC.01-POC.02");
+    expect(contentXml).toContain("Prueba práctica de taller (6%)");
+    expect(contentXml).toContain("Rúbrica de producto (4%)");
+    expect(contentXml).toContain("TABLA DE PESOS: RA / UT (%) / AE");
+    expect(contentXml).toContain('style:font-name="Arial"');
+  });
+});

@@ -1,0 +1,428 @@
+{
+  "id": "rte-0854",
+  "family": "Sanidad",
+  "cycleShort": "CFGS Prótesis Dentales",
+  "code": "0854",
+  "acronym": "RTE",
+  "name": "Prótesis completas",
+  "cycle": "1º CFGS TÉCNICO EN PRÓTESIS DENTALES (DUAL)",
+  "level": "1GS",
+  "defaultWeeklyHours": 5,
+  "defaultCenterHours": 110,
+  "defaultDualHours": 43,
+  "competenceUnit": "UC2089_3: Diseñar, preparar, elaborar, fabricar y reparar prótesis completas removibles de resina.",
+  "competencies": [
+    "d) Diseñar prótesis dentofaciales, aparatos de ortodoncia y férulas oclusales adaptadas a las características anatomofuncionales del modelo, ajustándose a la prescripción facultativa.",
+    "e) Preparar equipos y materiales siguiendo instrucciones técnicas y planes de mantenimiento.",
+    "f) Elaborar y fabricar prótesis dentofaciales, aparatos de ortodoncia y férulas oclusales, aplicando los procedimientos normalizados de trabajo y manejando con destreza los equipos, útiles y herramientas.",
+    "g) Verificar los elementos de los productos protésicos, aparatos de ortodoncia y férulas oclusales, detectando los fallos e identificando las medidas de corrección.",
+    "h) Reparar prótesis dentofaciales, aparatos de ortodoncia y férulas oclusales, identificando las características del producto y las alteraciones presentadas.",
+    "i) Informar sobre el uso y mantenimiento de las prótesis dentofaciales, aparatos de ortodoncia y férulas oclusales, relacionando sus características y funciones.",
+    "j) Obtener el precio final de los productos protésicos, aparatos de ortodoncia y férulas oclusales, estimando costes.",
+    "k) Adaptarse a las nuevas situaciones laborales, manteniendo actualizados los conocimientos científicos, técnicos y tecnológicos relativos a su entorno profesional, gestionando su formación y los recursos existentes en el aprendizaje a lo largo de la vida y utilizando las tecnologías de la información y la comunicación.",
+    "l) Resolver situaciones, problemas o contingencias con iniciativa y autonomía en el ámbito de su competencia, con creatividad, innovación y espíritu de mejora en el trabajo personal y en el de los miembros del equipo.",
+    "m) Organizar y coordinar equipos de trabajo con responsabilidad, supervisando el desarrollo del mismo, manteniendo relaciones fluidas y asumiendo el liderazgo, así como aportando soluciones a los conflictos grupales que se presenten.",
+    "n) Comunicarse con sus iguales, superiores, clientes y personas bajo su responsabilidad, utilizando vías eficaces de comunicación, transmitiendo la información o conocimientos adecuados y respetando la autonomía y competencia de las personas que intervienen en el ámbito de su trabajo.",
+    "ñ) Generar entornos seguros en el desarrollo de su trabajo y el de su equipo, supervisando y aplicando los procedimientos de prevención de riesgos laborales y ambientales, de acuerdo con lo establecido por la normativa y los objetivos de la empresa.",
+    "o) Supervisar y aplicar procedimientos de gestión de calidad, de accesibilidad universal y de «diseño para todos», en las actividades profesionales incluidas en los procesos de producción o prestación de servicios."
+  ],
+  "objectives": [
+    "d) Identificar/relacionar las variables de la prescripción facultativa y de las características anatomofuncionales, para diseñar prótesis dentofaciales.",
+    "e) Identificar características técnicas y condiciones de mantenimiento, para preparar equipos y materiales.",
+    "f) Seleccionar procedimientos de trabajo y protocolos para elaborar y fabricar prótesis dentofaciales, aparatos de ortodoncia y férulas oclusales.",
+    "g) Analizar el proceso de elaboración de prótesis dentofaciales, aparatos de ortodoncia y férulas oclusales, identificando y manipulando equipos, materiales e instrumental para su elaboración.",
+    "h) Identificar anomalías y medidas de corrección en los componentes de los productos protésicos, aparatos de ortodoncia y férulas oclusales, para su verificación.",
+    "i) Reconocer anomalías y alteraciones de los productos protésicos, aparatos de ortodoncia y férulas oclusales, para su reparación según las características del producto.",
+    "j) Analizar los costes del proceso de diseño y elaboración de los productos protésicos, aparatos de ortodoncia y férulas oclusales, para obtener el precio final.",
+    "k) Describir las características, funciones y requerimientos de mantenimiento de las prótesis dentofaciales, aparatos de ortodoncia y férulas oclusales, para informar sobre el uso y conservación de los mismos.",
+    "l) Analizar y utilizar los recursos y oportunidades de aprendizaje relacionados con la evolución científica, tecnológica y organizativa del sector y las tecnologías de la información y la comunicación, para mantener el espíritu de actualización y adaptarse a nuevas situaciones laborales y personales.",
+    "m) Desarrollar la creatividad y el espíritu de innovación para responder a los retos que se presentan en los procesos y en la organización del trabajo y de la vida personal.",
+    "n) Tomar decisiones de forma fundamentada, analizando las variables implicadas, integrando saberes de distinto ámbito y aceptando los riesgos y la posibilidad de equivocación en las mismas, para afrontar y resolver distintas situaciones, problemas o contingencias.",
+    "ñ) Desarrollar técnicas de liderazgo, motivación, supervisión y comunicación en contextos de trabajo en grupo para facilitar la organización y coordinación de equipos de trabajo.",
+    "o) Aplicar estrategias y técnicas de comunicación, adaptándose a los contenidos que se van a transmitir, a la finalidad y a las características de los receptores, para asegurar la eficacia en los procesos de comunicación.",
+    "p) Evaluar situaciones de prevención de riesgos laborales y de protección ambiental, proponiendo y aplicando medidas de prevención personales y colectivas, de acuerdo con la normativa aplicable en los procesos de trabajo, para garantizar entornos seguros.",
+    "q) Identificar y proponer las acciones profesionales necesarias para dar respuesta a la accesibilidad universal y al «diseño para todos»."
+  ],
+  "ras": [
+    {
+      "number": 1,
+      "title": "Elabora planchas base y rodetes de articulación, seleccionando materiales y técnicas.",
+      "ces": [
+        {
+          "letter": "a",
+          "text": "Se han descrito materiales y técnicas de elaboración de planchas base."
+        },
+        {
+          "letter": "b",
+          "text": "Se ha comprobado la estabilidad y ajustes de las planchas base sobre el modelo."
+        },
+        {
+          "letter": "c",
+          "text": "Se han confeccionado rodillos de oclusión en edéntulos parciales y totales."
+        },
+        {
+          "letter": "d",
+          "text": "Se han seguido los protocolos establecidos para la elaboración de planchas base y registros de oclusión."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Realiza montajes de prueba en prótesis desdentadas totales, identificando la posición de las piezas dentarias.",
+      "ces": [
+        {
+          "letter": "a",
+          "text": "Se han determinado los rasgos anatómicos de los maxilares edéntulos."
+        },
+        {
+          "letter": "b",
+          "text": "Se han seleccionado los dientes artificiales."
+        },
+        {
+          "letter": "c",
+          "text": "Se han montado los dientes en el maxilar superior."
+        },
+        {
+          "letter": "d",
+          "text": "Se han montado los dientes en el maxilar inferior."
+        },
+        {
+          "letter": "e",
+          "text": "Se han diseñado las bases de las prótesis."
+        },
+        {
+          "letter": "f",
+          "text": "Se han modelado los contornos cervicales de los dientes artificiales."
+        },
+        {
+          "letter": "g",
+          "text": "Se han preparado los montajes de prueba para su colocación en la boca."
+        },
+        {
+          "letter": "h",
+          "text": "Se ha realizado el procedimiento con precisión, orden y método."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Procesa las prótesis completas, interpretando las técnicas de empaquetado de resina.",
+      "ces": [
+        {
+          "letter": "a",
+          "text": "Se ha valorado la idoneidad del montaje de prueba."
+        },
+        {
+          "letter": "b",
+          "text": "Se ha realizado el modelado definitivo de las prótesis."
+        },
+        {
+          "letter": "c",
+          "text": "Se ha confeccionado la mufla con los modelos maestros."
+        },
+        {
+          "letter": "d",
+          "text": "Se ha eliminado la cera de la mufla y contramufla."
+        },
+        {
+          "letter": "e",
+          "text": "Se han confeccionado retenciones a los dientes artificiales."
+        },
+        {
+          "letter": "f",
+          "text": "Se han barnizado todas las superficies de yeso en mufla y contramufla."
+        },
+        {
+          "letter": "g",
+          "text": "Se ha prensado o inyectado la resina."
+        },
+        {
+          "letter": "h",
+          "text": "Se ha polimerizado la resina."
+        },
+        {
+          "letter": "i",
+          "text": "Se han cumplido los criterios de calidad en cada paso del procedimiento."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Realiza el remontaje y tallado de las prótesis completas, seleccionando las técnicas del tallado selectivo.",
+      "ces": [
+        {
+          "letter": "a",
+          "text": "Se han recuperado las prótesis de las muflas."
+        },
+        {
+          "letter": "b",
+          "text": "Se han remontado los modelos en el articulador."
+        },
+        {
+          "letter": "c",
+          "text": "Se han comprobado las posibles variaciones en el proceso de enmuflado."
+        },
+        {
+          "letter": "d",
+          "text": "Se han seleccionado las condiciones de fresado."
+        },
+        {
+          "letter": "e",
+          "text": "Se han tallado los contactos prematuros en oclusión céntrica."
+        },
+        {
+          "letter": "f",
+          "text": "Se han tallado vertientes y fosas en las cúspides de los grupos posteriores en lateralidad."
+        },
+        {
+          "letter": "g",
+          "text": "Se han tallado vertientes y fosas en las cúspides de los grupos posteriores en protrusión."
+        },
+        {
+          "letter": "h",
+          "text": "Se ha comprobado el reajuste de la oclusión."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Repasa y pule prótesis completas, interpretando los procedimientos técnicos de acabado.",
+      "ces": [
+        {
+          "letter": "a",
+          "text": "Se han retirado las prótesis de los modelos maestros."
+        },
+        {
+          "letter": "b",
+          "text": "Se han rebajado las prótesis en largura y grosor hasta los límites funcionales."
+        },
+        {
+          "letter": "c",
+          "text": "Se ha modelado en las prótesis la forma de las raíces dentarias."
+        },
+        {
+          "letter": "d",
+          "text": "Se han seleccionado materiales y maquinaria para el pulido y abrillantado."
+        },
+        {
+          "letter": "e",
+          "text": "Se han pulido las prótesis."
+        },
+        {
+          "letter": "f",
+          "text": "Se han abrillantado las prótesis."
+        },
+        {
+          "letter": "g",
+          "text": "Se ha comprobado el acabado de las prótesis."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Repara prótesis removibles de resina, identificando los tipos de compostura.",
+      "ces": [
+        {
+          "letter": "a",
+          "text": "Se ha determinado el tipo de rotura en la prótesis."
+        },
+        {
+          "letter": "b",
+          "text": "Se ha identificado el tipo de reparación que hay que realizar."
+        },
+        {
+          "letter": "c",
+          "text": "Se ha vaciado el modelo de escayola o silicona."
+        },
+        {
+          "letter": "d",
+          "text": "Se han fijado los fragmentos, piezas dentarias y ganchos en la prótesis."
+        },
+        {
+          "letter": "e",
+          "text": "Se ha confeccionado una llave de escayola o silicona."
+        },
+        {
+          "letter": "f",
+          "text": "Se han preparado las superficies de resina para su unión."
+        },
+        {
+          "letter": "g",
+          "text": "Se ha preparado y aplicado la mezcla de acrílico autopolimerizable."
+        },
+        {
+          "letter": "h",
+          "text": "Se han establecido las condiciones de presión, temperatura y tiempo de la polimerizadora."
+        },
+        {
+          "letter": "i",
+          "text": "Se ha repasado, pulido y abrillantado la zona reparada."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Confecciona rebases en prótesis removibles de resina, describiendo los procedimientos técnicos.",
+      "ces": [
+        {
+          "letter": "a",
+          "text": "Se ha vaciado en escayola la impresión de la base de la dentadura."
+        },
+        {
+          "letter": "b",
+          "text": "Se ha confeccionado la llave de posición y dimensión vertical sobre el modelo colocado en el articulador."
+        },
+        {
+          "letter": "c",
+          "text": "Se ha acondicionado la base de la dentadura."
+        },
+        {
+          "letter": "d",
+          "text": "Se ha barnizado la superficie del modelo."
+        },
+        {
+          "letter": "e",
+          "text": "Se ha preparado y aplicado la mezcla de acrílico autopolimerizable."
+        },
+        {
+          "letter": "f",
+          "text": "Se han establecido las condiciones de presión, temperatura y tiempo de la polimerizadora."
+        },
+        {
+          "letter": "g",
+          "text": "Se ha repasado, pulido y abrillantado la zona reparada."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Cumple las normas de prevención de riesgos laborales y de protección ambiental, identificando los riesgos asociados y las medidas y equipos para prevenirlos.",
+      "ces": [
+        {
+          "letter": "a",
+          "text": "Se han identificado los riesgos y el nivel de peligrosidad que supone la manipulación de los materiales, el instrumental y los aparatos del taller."
+        },
+        {
+          "letter": "b",
+          "text": "Se han descrito las medidas de seguridad y de protección personal y colectiva que se deben adoptar en la ejecución de operaciones en el área de la prótesis dental."
+        },
+        {
+          "letter": "c",
+          "text": "Se han identificado las causas más frecuentes de accidentes en la manipulación de materiales, instrumental y equipos de trabajos."
+        },
+        {
+          "letter": "d",
+          "text": "Se ha valorado el orden y la limpieza de instalaciones y equipos como primer factor de prevención de riesgos."
+        },
+        {
+          "letter": "e",
+          "text": "Se han clasificado los residuos generados para su retirada selectiva."
+        },
+        {
+          "letter": "f",
+          "text": "Se ha cumplido la normativa de prevención de riesgos laborales y de protección ambiental en las operaciones realizadas."
+        }
+      ]
+    }
+  ],
+  "basicContents": [
+    {
+      "block": "Elaboración de planchas base y registros de oclusión",
+      "items": [
+        "Materiales y técnicas de vaciado.",
+        "Materiales y técnicas para elaboración de cubetas.",
+        "Materiales y técnicas para elaboración de planchas base.",
+        "Materiales y técnicas para elaboración de registros de oclusión."
+      ]
+    },
+    {
+      "block": "Realización de montajes de prueba en prótesis desdentadas totales",
+      "items": [
+        "Rasgos anatómicos de los maxilares edéntulos.",
+        "Límites funcionales de las bases de una prótesis completa.",
+        "Dientes artificiales.",
+        "Selección de dientes artificiales.",
+        "Técnicas de montaje.",
+        "Diseño y modelado de las bases de una prótesis completa.",
+        "La oclusión en prótesis completas.",
+        "Modelado de contornos dentales."
+      ]
+    },
+    {
+      "block": "Procesado y empaquetado de las prótesis completas",
+      "items": [
+        "Preparación de prótesis completas para enmuflado.",
+        "Técnicas de colocación de la prótesis encerada en la mufla.",
+        "Resinas de uso odontológico en prótesis removible: tipos y características.",
+        "Componentes de una resina acrílica.",
+        "Mezcla de una resina acrílica.",
+        "Métodos de polimerización de resinas.",
+        "Procedimientos para eliminar la cera.",
+        "Barnices separadores.",
+        "Preparaciones para la retención de los dientes.",
+        "Proceso de empaquetado o inyección de la resina acrílica.",
+        "Proceso de polimerización de la resina acrílica.",
+        "Proceso para desenmuflar las prótesis.",
+        "Fenómenos derivados del proceso de polimerización."
+      ]
+    },
+    {
+      "block": "Remontado y tallado de las prótesis completas",
+      "items": [
+        "Consecuencias de los cambios dimensionales durante el proceso de polimerización y la presencia de contactos prematuros.",
+        "El papel de articular: tipos y técnica de aplicación.",
+        "Criterios que hay que tener en cuenta para la detección de errores de articulación.",
+        "Corrección de las alteraciones de la oclusión mediante la técnica de tallado selectivo en el articulador: máxima intercuspidación en relación céntrica, lateralidad y protrusión."
+      ]
+    },
+    {
+      "block": "Repasado y pulido de prótesis completas",
+      "items": [
+        "Elementos rotativos para el repasado y pulido de las prótesis acrílicas: materiales, formas y técnica.",
+        "Materiales abrasivos para el pulido de prótesis acrílicas.",
+        "Elementos rotativos y materiales de abrillantado.",
+        "Técnicas de pulido y abrillantado."
+      ]
+    },
+    {
+      "block": "Confección de reparaciones en prótesis removibles de resina",
+      "items": [
+        "Tipos de reparaciones: técnicas, materiales y equipos.",
+        "Tipos de composturas.",
+        "Técnicas de confección de reparaciones.",
+        "Materiales y equipos."
+      ]
+    },
+    {
+      "block": "Confección de rebases en prótesis removibles de resina",
+      "items": [
+        "Tipos de rebases.",
+        "Técnicas: método directo e indirecto.",
+        "Materiales y equipos."
+      ]
+    },
+    {
+      "block": "Aplicación de normas de prevención de riesgos laborales y protección ambiental",
+      "items": [
+        "Identificación de riesgos.",
+        "Determinación de las medidas de prevención de riesgos laborales.",
+        "Normativa de prevención de riesgos laborales en prótesis dental.",
+        "Factores y situaciones de riesgo.",
+        "Factores físicos del entorno de trabajo.",
+        "Factores químicos del entorno de trabajo.",
+        "Sistemas de seguridad aplicados a las máquinas y equipos.",
+        "Seguridad en el taller de prótesis.",
+        "Medios y equipos de protección individual.",
+        "Prevención y protección colectiva.",
+        "Normativa reguladora de la gestión de residuos.",
+        "Clasificación y almacenamiento de residuos.",
+        "Tratamiento y recogida de residuos.",
+        "Cumplimiento de la normativa de prevención de riesgos laborales.",
+        "Cumplimiento de la normativa de protección ambiental.",
+        "Métodos y normas de orden y limpieza.",
+        "Compromiso ético con los valores de conservación y defensa del patrimonio ambiental y cultural de la sociedad.",
+        "Gestión ambiental."
+      ]
+    }
+  ]
+}
