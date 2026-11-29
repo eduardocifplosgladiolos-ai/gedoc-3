@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BookOpen, FileSpreadsheet, FileUp, FolderOpen, Sparkles } from "lucide-react";
-import type { CourseLevel, CurriculumModule, PdDraft } from "@/lib/types";
+import { BookOpen, CalendarDays, FileSpreadsheet, FileUp, FolderOpen, Sparkles } from "lucide-react";
+import type { CalendarConfig, CourseLevel, CurriculumModule, PdDraft } from "@/lib/types";
 import { parseDraftJson } from "@/lib/storage";
 
 interface Props {
@@ -19,6 +19,7 @@ interface Props {
   }) => void;
   onLoadJsonDraft: (draft: PdDraft) => void;
   onUpdateMeta: (patch: Partial<PdDraft>) => void;
+  onApplyCalendar: (calendar: CalendarConfig | undefined, schoolYear?: string) => void;
   onNext: () => void;
 }
 
@@ -32,6 +33,7 @@ export function Step1Start({
   onApplyPreviousPd,
   onLoadJsonDraft,
   onUpdateMeta,
+  onApplyCalendar,
   onNext,
 }: Props) {
   const [busy, setBusy] = useState(false);
@@ -116,6 +118,33 @@ export function Step1Start({
       type: "ok",
       text: `${mod.acronym}: propuestas ${mod.ras.length} UTs iniciales (1 por cada RA) con pesos repartidos a partes iguales (100 %).`,
     });
+  }
+
+  async function handleUploadCalendarPdf(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setBusy(true);
+    setFeedback(null);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("/api/parse-calendar", { method: "POST", body: fd });
+      const data = await res.json();
+      if (!data.ok || !data.calendar) {
+        setFeedback({
+          type: "err",
+          text: data.error || "No se pudo leer el calendario escolar del PDF.",
+        });
+      } else {
+        onApplyCalendar(data.calendar, data.schoolYear);
+        setFeedback({ type: "ok", text: data.summary });
+      }
+    } catch {
+      setFeedback({ type: "err", text: "Error de red al procesar el PDF del calendario escolar." });
+    } finally {
+      setBusy(false);
+      e.target.value = "";
+    }
   }
 
   async function handleUploadPreviousPd(e: React.ChangeEvent<HTMLInputElement>) {
@@ -448,7 +477,58 @@ export function Step1Start({
       </div>
 
       {/* Puertas de entrada */}
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          className={`flex flex-col justify-between rounded-xl border p-4 transition ${
+            draft.customCalendar
+              ? "border-emerald-300 bg-emerald-50/40"
+              : "border-zinc-200 bg-white hover:border-blue-400"
+          }`}
+        >
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <CalendarDays className="h-5 w-5 text-blue-700" />
+              {draft.customCalendar && (
+                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">
+                  {draft.customCalendar.schoolYear}
+                </span>
+              )}
+            </div>
+            <p className="mt-2 text-sm font-semibold text-zinc-900">Calendario escolar (PDF)</p>
+            <p className="mt-1 text-xs text-zinc-600">
+              {draft.customCalendar
+                ? `Aplicado (${draft.customCalendar.levels[draft.level]?.feoeRange || draft.schoolYear}).`
+                : "Sube el calendario escolar del curso para actualizar fechas de evaluaciones y FEOE."}
+            </p>
+          </div>
+          <div className="mt-3 flex items-center justify-between gap-2">
+            <label className="cursor-pointer text-xs font-medium text-blue-700 hover:underline">
+              {busy ? "Leyendo PDF…" : draft.customCalendar ? "Cambiar PDF →" : "Subir calendario .pdf →"}
+              <input
+                type="file"
+                accept=".pdf"
+                onChange={handleUploadCalendarPdf}
+                className="hidden"
+              />
+            </label>
+            {draft.customCalendar && (
+              <button
+                type="button"
+                onClick={() => {
+                  onApplyCalendar(undefined, "2026-2027");
+                  setFeedback({
+                    type: "ok",
+                    text: "Restablecido el calendario oficial 2026-2027 del CIFP Los Gladiolos.",
+                  });
+                }}
+                className="text-[11px] font-medium text-zinc-500 hover:text-zinc-800"
+              >
+                Restablecer
+              </button>
+            )}
+          </div>
+        </div>
+
         <label className="flex cursor-pointer flex-col justify-between rounded-xl border border-zinc-200 bg-white p-4 transition hover:border-blue-400">
           <div>
             <FileUp className="h-5 w-5 text-blue-700" />

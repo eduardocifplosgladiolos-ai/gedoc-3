@@ -25,7 +25,7 @@ export async function POST(request: Request) {
     const buffer = await generatePdOdt(
       draft,
       curriculum,
-      getCalendar(),
+      draft.customCalendar || getCalendar(),
       getCenterDefaults()
     );
 

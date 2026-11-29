@@ -113,6 +113,7 @@ export interface PdDraft {
   schoolYear: string;
   moduleId: string;
   customCurriculum?: CurriculumModule;
+  customCalendar?: CalendarConfig;
   level: CourseLevel;
   weeklyHours: number;
   dualHours: number;

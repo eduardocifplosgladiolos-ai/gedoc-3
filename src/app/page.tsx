@@ -10,6 +10,7 @@ import { Step2Units } from "@/components/Step2Units";
 import { Step3Traceability } from "@/components/Step3Traceability";
 import { Step4Export } from "@/components/Step4Export";
 import { ValidationBar } from "@/components/ValidationBar";
+import { hasSeenOnboarding, OnboardingTour } from "@/components/OnboardingTour";
 
 const STEPS = [
   { num: 1, label: "Módulo e inicio" },
@@ -25,18 +26,22 @@ export default function HomePage() {
     () => [...baseCatalog, ...importedModules],
     [baseCatalog, importedModules]
   );
-  const calendar = useMemo(() => getCalendar(), []);
+  const defaultCalendar = useMemo(() => getCalendar(), []);
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [draft, setDraft] = useState<PdDraft>(() => createEmptyDraft(baseCatalog[0]));
+  const [showOnboarding, setShowOnboarding] = useState(false);
 
   useEffect(() => {
     const saved = loadDraftFromStorage();
     if (saved) setDraft(saved);
+    if (!hasSeenOnboarding()) setShowOnboarding(true);
   }, []);
 
   useEffect(() => {
     saveDraftToStorage(draft);
   }, [draft]);
+
+  const calendar = draft.customCalendar || defaultCalendar;
 
   const curriculum: CurriculumModule = useMemo(() => {
     return (
@@ -54,10 +59,13 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen pb-16">
+      <OnboardingTour open={showOnboarding} onClose={() => setShowOnboarding(false)} />
+
       <ValidationBar
         validation={validation}
         moduleAcronym={curriculum.acronym}
         schoolYear={draft.schoolYear}
+        onOpenTutorial={() => setShowOnboarding(true)}
       />
 
       <main className="mx-auto max-w-5xl px-4 pt-6 sm:px-6">
@@ -112,6 +120,13 @@ export default function HomePage() {
             }
             onLoadJsonDraft={(loaded) => setDraft(loaded)}
             onUpdateMeta={(patch) => setDraft((prev) => ({ ...prev, ...patch }))}
+            onApplyCalendar={(customCalendar, schoolYear) =>
+              setDraft((prev) => ({
+                ...prev,
+                customCalendar,
+                schoolYear: schoolYear || prev.schoolYear,
+              }))
+            }
             onNext={() => setStep(2)}
           />
         )}

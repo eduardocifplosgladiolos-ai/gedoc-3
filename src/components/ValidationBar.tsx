@@ -1,15 +1,16 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, Clock, Layers, Scale } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Clock, HelpCircle, Layers, Scale } from "lucide-react";
 import type { ValidationResult } from "@/lib/types";
 
 interface Props {
   validation: ValidationResult;
   moduleAcronym: string;
   schoolYear: string;
+  onOpenTutorial?: () => void;
 }
 
-export function ValidationBar({ validation, moduleAcronym, schoolYear }: Props) {
+export function ValidationBar({ validation, moduleAcronym, schoolYear, onOpenTutorial }: Props) {
   const weightOk = validation.totalWeight === 100 && validation.unitMismatches.length === 0;
   const cesOk =
     validation.orphanCes.length === 0 &&
@@ -74,6 +75,17 @@ export function ValidationBar({ validation, moduleAcronym, schoolYear }: Props) 
               <AlertTriangle className="h-4 w-4" />
               {validation.errors.length} ajuste(s)
             </span>
+          )}
+          {onOpenTutorial && (
+            <button
+              type="button"
+              onClick={onOpenTutorial}
+              title="Ver guía rápida de uso"
+              className="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-zinc-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800"
+            >
+              <HelpCircle className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Tutorial</span>
+            </button>
           )}
         </div>
       </div>
