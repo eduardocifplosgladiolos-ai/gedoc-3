@@ -472,22 +472,37 @@ export async function generatePdOdt(
   <office:automatic-styles>
     <style:page-layout style:name="pm1">
       <style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" fo:margin-top="1.5cm" fo:margin-bottom="1.8cm" fo:margin-left="2cm" fo:margin-right="2cm"/>
-      <style:header-style><style:header-footer-properties fo:min-height="2.1cm" fo:margin-bottom="0.4cm"/></style:header-style>
+      <style:header-style><style:header-footer-properties fo:min-height="1.8cm" fo:margin-bottom="0.35cm"/></style:header-style>
     </style:page-layout>
+    <style:style style:name="Hdr_Tbl" style:family="table">
+      <style:table-properties style:width="17cm" table:align="margins"/>
+    </style:style>
+    <style:style style:name="Hdr_Col_1" style:family="table-column">
+      <style:table-column-properties style:column-width="2.2cm"/>
+    </style:style>
+    <style:style style:name="Hdr_Col_2" style:family="table-column">
+      <style:table-column-properties style:column-width="2.6cm"/>
+    </style:style>
+    <style:style style:name="Hdr_Col_3" style:family="table-column">
+      <style:table-column-properties style:column-width="9.2cm"/>
+    </style:style>
+    <style:style style:name="Hdr_Col_4" style:family="table-column">
+      <style:table-column-properties style:column-width="3.0cm"/>
+    </style:style>
     <style:style style:name="Hdr_Cell" style:family="table-cell">
-      <style:table-cell-properties fo:padding="0.1cm" fo:border="0.5pt solid #334155" style:vertical-align="middle"/>
+      <style:table-cell-properties fo:padding="0.08cm" fo:border="0.5pt solid #334155" style:vertical-align="middle"/>
     </style:style>
     <style:style style:name="Hdr_P_Green" style:family="paragraph">
       <style:paragraph-properties fo:text-align="center"/>
-      <style:text-properties style:font-name="Arial" fo:font-size="9pt" fo:font-weight="bold" fo:color="#15803D"/>
+      <style:text-properties style:font-name="Arial" fo:font-size="7pt" fo:font-weight="bold" fo:color="#15803D"/>
     </style:style>
     <style:style style:name="Hdr_P_Sub" style:family="paragraph">
       <style:paragraph-properties fo:text-align="center"/>
-      <style:text-properties style:font-name="Arial" fo:font-size="8.5pt" fo:font-weight="bold"/>
+      <style:text-properties style:font-name="Arial" fo:font-size="7pt" fo:font-weight="bold"/>
     </style:style>
     <style:style style:name="Hdr_P_Small" style:family="paragraph">
       <style:paragraph-properties fo:text-align="center"/>
-      <style:text-properties style:font-name="Arial" fo:font-size="8pt"/>
+      <style:text-properties style:font-name="Arial" fo:font-size="7pt"/>
     </style:style>
     <style:style style:name="Hdr_Center" style:family="paragraph">
       <style:paragraph-properties fo:text-align="center"/>
@@ -496,8 +511,11 @@ export async function generatePdOdt(
   <office:master-styles>
     <style:master-page style:name="Standard" style:page-layout-name="pm1">
       <style:header>
-        <table:table table:name="Cabecera_Oficial">
-          <table:table-column table:number-columns-repeated="4"/>
+        <table:table table:name="Cabecera_Oficial" table:style-name="Hdr_Tbl">
+          <table:table-column table:style-name="Hdr_Col_1"/>
+          <table:table-column table:style-name="Hdr_Col_2"/>
+          <table:table-column table:style-name="Hdr_Col_3"/>
+          <table:table-column table:style-name="Hdr_Col_4"/>
           <table:table-row>
             <table:table-cell table:style-name="Hdr_Cell">
               <text:p text:style-name="Hdr_Center">${logo1 ? `<draw:frame text:anchor-type="as-char" svg:width="1.8cm" svg:height="1.6cm"><draw:image xlink:href="Pictures/logo1.png" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame>` : ""}</text:p>
