@@ -8,7 +8,14 @@ import type {
   PdDraft,
 } from "../types";
 import { validateDraft } from "../validator";
-import { bulletXml, pXml, tableXml, type CellDef } from "./xml-helpers";
+import {
+  bulletXml,
+  pXml,
+  tableXml,
+  tocHyperlinkRunXml,
+  tocPageRefXml,
+  type CellDef,
+} from "./xml-helpers";
 
 function fillPlaceholders(template: string, map: Record<string, string>): string {
   let out = template;
@@ -88,22 +95,33 @@ export async function generatePdDocx(
     [
       { lines: ["Nº"], bold: true, align: "center", shading: "E2E8F0" },
       { lines: ["Índice"], bold: true, align: "center", shading: "E2E8F0" },
+      { lines: ["Pág."], bold: true, align: "center", shading: "E2E8F0" },
     ],
     ...tocTitles.map((t, i) => [
       { lines: [String(i + 1)], bold: true, align: "center" as const },
-      { lines: [t], bold: true },
+      {
+        lines: [t],
+        rawInnerXmlLines: [tocHyperlinkRunXml(t, `sec_${i + 1}`, true, 9)],
+        bold: true,
+      },
+      {
+        lines: [String(i + 3)],
+        rawInnerXmlLines: [tocPageRefXml(`sec_${i + 1}`, String(i + 3), 9)],
+        bold: true,
+        align: "center" as const,
+      },
     ]),
   ];
-  parts.push(tableXml(tocRows, [900, 8460]));
+  parts.push(tableXml(tocRows, [900, 7460, 1000]));
 
   // ---- APARTADO 1 ----
-  parts.push(pXml("1. Unidad de competencia del módulo y competencias profesionales, personales y sociales asociadas al módulo", { bold: true, sizePt: 11, pageBreakBefore: true, keepWithNext: true, spaceAfter: 100 }));
+  parts.push(pXml("1. Unidad de competencia del módulo y competencias profesionales, personales y sociales asociadas al módulo", { bold: true, sizePt: 11, pageBreakBefore: true, keepWithNext: true, spaceAfter: 100, outlineLevel: 0, bookmarkId: 1, bookmarkName: "sec_1" }));
   if (curriculum.competenceUnit) parts.push(pXml(curriculum.competenceUnit, { bold: true, sizePt: 10 }));
   parts.push(pXml("A este módulo se le asocian las siguientes competencias:", { sizePt: 10 }));
   for (const c of curriculum.competencies) parts.push(pXml(c, { sizePt: 9.5, spaceAfter: 40 }));
 
   // ---- APARTADO 2 ----
-  parts.push(pXml("2. Objetivos del módulo", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160, spaceAfter: 80 }));
+  parts.push(pXml("2. Objetivos del módulo", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160, spaceAfter: 80, outlineLevel: 0, bookmarkId: 2, bookmarkName: "sec_2" }));
   for (const o of curriculum.objectives) parts.push(pXml(o, { sizePt: 9.5, spaceAfter: 40 }));
 
   if (curriculum.competencies.length > 0 || curriculum.objectives.length > 0) {
@@ -137,7 +155,7 @@ export async function generatePdDocx(
   }
 
   // ---- APARTADO 3 ----
-  parts.push(pXml("3. Resultados de aprendizaje, criterios de evaluación y contenidos del currículo", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160, spaceAfter: 80 }));
+  parts.push(pXml("3. Resultados de aprendizaje, criterios de evaluación y contenidos del currículo", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160, spaceAfter: 80, outlineLevel: 0, bookmarkId: 3, bookmarkName: "sec_3" }));
   for (const ra of curriculum.ras) {
     parts.push(pXml(`${ra.number}. ${ra.title}`, { bold: true, sizePt: 10, keepWithNext: true, spaceBefore: 100 }));
     parts.push(pXml("Criterios de evaluación:", { italic: true, sizePt: 9.5, spaceAfter: 30 }));
@@ -154,17 +172,17 @@ export async function generatePdDocx(
   }
 
   // ---- APARTADO 4 ----
-  parts.push(pXml("4. Adaptaciones de acceso al currículo", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160 }));
+  parts.push(pXml("4. Adaptaciones de acceso al currículo", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160, outlineLevel: 0, bookmarkId: 4, bookmarkName: "sec_4" }));
   for (const t of center.adaptationsText) parts.push(pXml(t, { sizePt: 10, align: "both" }));
 
   // ---- APARTADO 5 ----
-  parts.push(pXml("5. Metodología didáctica a aplicar", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160 }));
+  parts.push(pXml("5. Metodología didáctica a aplicar", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160, outlineLevel: 0, bookmarkId: 5, bookmarkName: "sec_5" }));
   for (const t of center.methodologyText) parts.push(pXml(t, { sizePt: 10, align: "both" }));
   parts.push(pXml("5.1 Modificaciones en casos extraordinarios", { bold: true, sizePt: 10, keepWithNext: true, spaceBefore: 100 }));
   for (const t of center.extraordinaryText) parts.push(pXml(t, { sizePt: 10, align: "both" }));
 
   // ---- APARTADO 6 ----
-  parts.push(pXml("6. Procedimientos e instrumentos de evaluación con criterios de calificación", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160 }));
+  parts.push(pXml("6. Procedimientos e instrumentos de evaluación con criterios de calificación", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160, outlineLevel: 0, bookmarkId: 6, bookmarkName: "sec_6" }));
   parts.push(pXml("Con el fin de asignar al alumnado la calificación final se tendrá en cuenta:", { sizePt: 10 }));
   for (const [label, pct] of Object.entries(validation.instrumentTotals)) {
     parts.push(bulletXml(`${label}: ${pct}% de la nota final.`));
@@ -188,11 +206,11 @@ export async function generatePdDocx(
   for (const t of center.lossContinuousEvalText) parts.push(pXml(fillPlaceholders(t, ph), { sizePt: 9.5, align: "both" }));
 
   // ---- APARTADO 7 ----
-  parts.push(pXml("7. Procedimientos para valorar el desarrollo de la Programación didáctica", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160 }));
+  parts.push(pXml("7. Procedimientos para valorar el desarrollo de la Programación didáctica", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160, outlineLevel: 0, bookmarkId: 7, bookmarkName: "sec_7" }));
   for (const t of center.pdEvaluationText) parts.push(pXml(t, { sizePt: 10, align: "both" }));
 
   // ---- APARTADO 8 ----
-  parts.push(pXml("8. Secuenciación de Unidades de Trabajo por Evaluación", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160 }));
+  parts.push(pXml("8. Secuenciación de Unidades de Trabajo por Evaluación", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160, outlineLevel: 0, bookmarkId: 8, bookmarkName: "sec_8" }));
   const seqRows: CellDef[][] = [
     [
       { lines: ["EVALUACIÓN"], bold: true, align: "center", shading: "E2E8F0" },
@@ -238,7 +256,7 @@ export async function generatePdDocx(
   );
 
   // ---- APARTADOS 9 y 10 ----
-  parts.push(pXml("9. Actividades extraescolares relacionadas con el módulo", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160 }));
+  parts.push(pXml("9. Actividades extraescolares relacionadas con el módulo", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160, outlineLevel: 0, bookmarkId: 9, bookmarkName: "sec_9" }));
   parts.push(
     tableXml(
       [
@@ -250,7 +268,7 @@ export async function generatePdDocx(
     )
   );
 
-  parts.push(pXml("10. Actividades complementarias", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 140 }));
+  parts.push(pXml("10. Actividades complementarias", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 140, outlineLevel: 0, bookmarkId: 10, bookmarkName: "sec_10" }));
   parts.push(
     tableXml(
       [
@@ -263,7 +281,7 @@ export async function generatePdDocx(
   );
 
   // ---- APARTADO 11: FICHAS DE UNIDADES DE TRABAJO ----
-  parts.push(pXml("11. Unidades de Trabajo del módulo", { bold: true, sizePt: 11, pageBreakBefore: true, keepWithNext: true }));
+  parts.push(pXml("11. Unidades de Trabajo del módulo", { bold: true, sizePt: 11, pageBreakBefore: true, keepWithNext: true, outlineLevel: 0, bookmarkId: 11, bookmarkName: "sec_11" }));
 
   for (const u of draft.units) {
     const unitCes = draft.ceAssignments.filter((a) => a.unitId === u.id);
@@ -432,7 +450,7 @@ export async function generatePdDocx(
   parts.push(tableXml(weightRows));
 
   // ---- APARTADOS 12, 13, 14 ----
-  parts.push(pXml("12. Tratamiento transversal de la Educación en Valores", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160 }));
+  parts.push(pXml("12. Tratamiento transversal de la Educación en Valores", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160, outlineLevel: 0, bookmarkId: 12, bookmarkName: "sec_12" }));
   parts.push(
     tableXml(
       [
@@ -449,7 +467,7 @@ export async function generatePdDocx(
     )
   );
 
-  parts.push(pXml("13. Concreción de los planes, redes y proyectos del centro", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 140 }));
+  parts.push(pXml("13. Concreción de los planes, redes y proyectos del centro", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 140, outlineLevel: 0, bookmarkId: 13, bookmarkName: "sec_13" }));
   parts.push(
     tableXml(
       [
@@ -466,7 +484,7 @@ export async function generatePdDocx(
     )
   );
 
-  parts.push(pXml("14. Materiales, recursos didácticos y/o referencias bibliográficas", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 140 }));
+  parts.push(pXml("14. Materiales, recursos didácticos y/o referencias bibliográficas", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 140, outlineLevel: 0, bookmarkId: 14, bookmarkName: "sec_14" }));
   parts.push(pXml("Espacios:", { bold: true, sizePt: 10 }));
   for (const s of draft.spaces) parts.push(bulletXml(s, 9.5));
   parts.push(pXml("Materiales y equipamiento:", { bold: true, sizePt: 10, spaceBefore: 60 }));
@@ -476,6 +494,28 @@ export async function generatePdDocx(
 
   const newDocXml = `${prefix}${parts.join("")}${sectPr}${suffix}`;
   zip.file("word/document.xml", newDocXml);
+
+  const settingsFile = zip.file("word/settings.xml");
+  if (settingsFile) {
+    let settingsXml = await settingsFile.async("string");
+    if (!settingsXml.includes("updateFields")) {
+      settingsXml = settingsXml.replace(
+        "</w:settings>",
+        '<w:updateFields w:val="true"/></w:settings>'
+      );
+      zip.file("word/settings.xml", settingsXml);
+    }
+  }
+
+  const footerFile = zip.file("word/footer1.xml");
+  if (footerFile) {
+    let footerXml = await footerFile.async("string");
+    footerXml = footerXml.replace(
+      /(Curso:\s*<\/w:t><\/w:r>(?:[\s\S]{0,400}?)<w:t[^>]*>)\s*\/(\s*<\/w:t>)/,
+      `$1${draft.schoolYear}$2`
+    );
+    zip.file("word/footer1.xml", footerXml);
+  }
 
   return zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" });
 }

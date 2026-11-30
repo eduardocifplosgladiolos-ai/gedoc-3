@@ -22,6 +22,44 @@ function odtP(text: string, style = "P_Body"): string {
   return `<text:p text:style-name="${style}">${escXml(text)}</text:p>`;
 }
 
+function odtSectionHeading(
+  text: string,
+  bookmarkName: string,
+  style = "P_Heading"
+): string {
+  return `<text:h text:style-name="${style}" text:outline-level="1"><text:bookmark-start text:name="${escXml(bookmarkName)}"/>${escXml(text)}<text:bookmark-end text:name="${escXml(bookmarkName)}"/></text:h>`;
+}
+
+function odtTocTable(
+  entries: { num: number; title: string; bookmark: string }[]
+): string {
+  const cols = [
+    `<table:table-column table:style-name="Toc_Col_Num"/>`,
+    `<table:table-column table:style-name="Toc_Col_Title"/>`,
+    `<table:table-column table:style-name="Toc_Col_Page"/>`,
+  ].join("");
+
+  const hdrRow = `<table:table-row>${["Nº", "Apartado", "Pág."]
+    .map(
+      (h) =>
+        `<table:table-cell table:style-name="Cell_Hdr" office:value-type="string"><text:p text:style-name="P_Cell_Bold">${escXml(h)}</text:p></table:table-cell>`
+    )
+    .join("")}</table:table-row>`;
+
+  const bodyRows = entries
+    .map(
+      (e) =>
+        `<table:table-row>` +
+        `<table:table-cell table:style-name="Cell_Body" office:value-type="string"><text:p text:style-name="P_Cell_Center">${escXml(String(e.num))}</text:p></table:table-cell>` +
+        `<table:table-cell table:style-name="Cell_Body" office:value-type="string"><text:p text:style-name="P_Cell"><text:a xlink:type="simple" xlink:href="#${escXml(e.bookmark)}" text:style-name="Link_Toc">${escXml(e.title)}</text:a></text:p></table:table-cell>` +
+        `<table:table-cell table:style-name="Cell_Body" office:value-type="string"><text:p text:style-name="P_Cell_Center"><text:a xlink:type="simple" xlink:href="#${escXml(e.bookmark)}" text:style-name="Link_Toc"><text:bookmark-ref text:reference-format="page" text:ref-name="${escXml(e.bookmark)}">${e.num + 2}</text:bookmark-ref></text:a></text:p></table:table-cell>` +
+        `</table:table-row>`
+    )
+    .join("");
+
+  return `<table:table table:name="Tabla_Indice" table:style-name="Tbl_Main">${cols}${hdrRow}${bodyRows}</table:table>`;
+}
+
 function odtTable(
   name: string,
   headers: string[],
@@ -109,20 +147,21 @@ export async function generatePdOdt(
     "Materiales, recursos didácticos y referencias bibliográficas",
   ];
   body.push(
-    odtTable(
-      "Tabla_Indice",
-      ["Nº", "Apartado"],
-      tocTitles.map((t, i) => [String(i + 1), t]),
-      2
+    odtTocTable(
+      tocTitles.map((t, i) => ({
+        num: i + 1,
+        title: t,
+        bookmark: `sec_${i + 1}`,
+      }))
     )
   );
 
   // Apartados 1, 2, 3
-  body.push(odtP("1. Unidad de competencia y competencias asociadas al módulo", "P_Heading_Break"));
+  body.push(odtSectionHeading("1. Unidad de competencia y competencias asociadas al módulo", "sec_1", "P_Heading_Break"));
   if (curriculum.competenceUnit) body.push(odtP(curriculum.competenceUnit, "P_Bold"));
   for (const c of curriculum.competencies) body.push(odtP(c));
 
-  body.push(odtP("2. Objetivos del módulo", "P_Heading"));
+  body.push(odtSectionHeading("2. Objetivos del módulo", "sec_2", "P_Heading"));
   for (const o of curriculum.objectives) body.push(odtP(o));
 
   if (curriculum.competencies.length > 0 || curriculum.objectives.length > 0) {
@@ -150,23 +189,23 @@ export async function generatePdOdt(
     );
   }
 
-  body.push(odtP("3. Resultados de aprendizaje, criterios de evaluación y contenidos", "P_Heading"));
+  body.push(odtSectionHeading("3. Resultados de aprendizaje, criterios de evaluación y contenidos", "sec_3", "P_Heading"));
   for (const ra of curriculum.ras) {
     body.push(odtP(`${ra.number}. ${ra.title}`, "P_Bold"));
     for (const ce of ra.ces) body.push(odtP(`${ce.letter}) ${ce.text}`));
   }
 
   // Apartados 4 y 5
-  body.push(odtP("4. Adaptaciones de acceso al currículo", "P_Heading"));
+  body.push(odtSectionHeading("4. Adaptaciones de acceso al currículo", "sec_4", "P_Heading"));
   for (const t of center.adaptationsText) body.push(odtP(t));
 
-  body.push(odtP("5. Metodología didáctica a aplicar", "P_Heading"));
+  body.push(odtSectionHeading("5. Metodología didáctica a aplicar", "sec_5", "P_Heading"));
   for (const t of center.methodologyText) body.push(odtP(t));
   body.push(odtP("5.1 Modificaciones en casos extraordinarios", "P_Bold"));
   for (const t of center.extraordinaryText) body.push(odtP(t));
 
   // Apartado 6
-  body.push(odtP("6. Procedimientos e instrumentos de evaluación con criterios de calificación", "P_Heading"));
+  body.push(odtSectionHeading("6. Procedimientos e instrumentos de evaluación con criterios de calificación", "sec_6", "P_Heading"));
   for (const [label, pct] of Object.entries(validation.instrumentTotals)) {
     body.push(odtP(`• ${label}: ${pct}% de la nota final.`));
   }
@@ -186,11 +225,11 @@ export async function generatePdOdt(
   for (const t of center.lossContinuousEvalText) body.push(odtP(fillPlaceholders(t, ph)));
 
   // Apartado 7
-  body.push(odtP("7. Procedimientos para valorar el desarrollo de la Programación didáctica", "P_Heading"));
+  body.push(odtSectionHeading("7. Procedimientos para valorar el desarrollo de la Programación didáctica", "sec_7", "P_Heading"));
   for (const t of center.pdEvaluationText) body.push(odtP(t));
 
   // Apartado 8
-  body.push(odtP("8. Secuenciación de Unidades de Trabajo por Evaluación", "P_Heading"));
+  body.push(odtSectionHeading("8. Secuenciación de Unidades de Trabajo por Evaluación", "sec_8", "P_Heading"));
   body.push(
     odtTable(
       "Tabla_Secuenciacion",
@@ -225,7 +264,7 @@ export async function generatePdOdt(
   );
 
   // Apartados 9 y 10
-  body.push(odtP("9. Actividades extraescolares", "P_Heading"));
+  body.push(odtSectionHeading("9. Actividades extraescolares", "sec_9", "P_Heading"));
   body.push(
     odtTable(
       "Tabla_Extraescolares",
@@ -238,7 +277,7 @@ export async function generatePdOdt(
       2
     )
   );
-  body.push(odtP("10. Actividades complementarias", "P_Heading"));
+  body.push(odtSectionHeading("10. Actividades complementarias", "sec_10", "P_Heading"));
   body.push(
     odtTable(
       "Tabla_Complementarias",
@@ -253,7 +292,7 @@ export async function generatePdOdt(
   );
 
   // Apartado 11: Fichas de UTs
-  body.push(odtP("11. Unidades de Trabajo del módulo", "P_Heading_Break"));
+  body.push(odtSectionHeading("11. Unidades de Trabajo del módulo", "sec_11", "P_Heading_Break"));
   for (const u of draft.units) {
     const unitCes = draft.ceAssignments.filter((a) => a.unitId === u.id);
     const byRa = new Map<number, string[]>();
@@ -378,13 +417,13 @@ export async function generatePdOdt(
   body.push(odtTable("Tabla_Pesos_RA_UT", weightHeaders, weightRows, weightHeaders.length));
 
   // Apartados 12, 13, 14
-  body.push(odtP("12. Tratamiento transversal de la Educación en Valores", "P_Heading"));
+  body.push(odtSectionHeading("12. Tratamiento transversal de la Educación en Valores", "sec_12", "P_Heading"));
   body.push(odtTable("Tabla_Valores", ["Nº", "Valor"], center.values.map((v) => [String(v.number), v.title]), 2));
 
-  body.push(odtP("13. Concreción de los planes, redes y proyectos del centro", "P_Heading"));
+  body.push(odtSectionHeading("13. Concreción de los planes, redes y proyectos del centro", "sec_13", "P_Heading"));
   body.push(odtTable("Tabla_Redes", ["Nº", "Eje Temático"], center.networks.map((n) => [String(n.number), n.title]), 2));
 
-  body.push(odtP("14. Materiales, recursos didácticos y referencias bibliográficas", "P_Heading"));
+  body.push(odtSectionHeading("14. Materiales, recursos didácticos y referencias bibliográficas", "sec_14", "P_Heading"));
   for (const s of draft.spaces) body.push(odtP(`• Espacio: ${s}`));
   for (const m of draft.materials) body.push(odtP(`• Material: ${m}`));
   for (const it of draft.itEquipment) body.push(odtP(`• Equipo TIC: ${it}`));
@@ -395,6 +434,7 @@ export async function generatePdOdt(
   xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0"
   xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"
   xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
   xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"
   office:version="1.2">
   <office:font-face-decls>
@@ -436,9 +476,25 @@ export async function generatePdOdt(
     <style:style style:name="P_Cell" style:family="paragraph">
       <style:text-properties style:font-name="Arial" fo:font-size="9pt"/>
     </style:style>
+    <style:style style:name="P_Cell_Center" style:family="paragraph">
+      <style:paragraph-properties fo:text-align="center"/>
+      <style:text-properties style:font-name="Arial" fo:font-size="9pt" fo:font-weight="bold"/>
+    </style:style>
     <style:style style:name="P_Cell_Bold" style:family="paragraph">
       <style:paragraph-properties fo:text-align="center"/>
       <style:text-properties style:font-name="Arial" fo:font-size="9pt" fo:font-weight="bold"/>
+    </style:style>
+    <style:style style:name="Link_Toc" style:family="text">
+      <style:text-properties fo:color="#0F172A" style:text-underline-style="none"/>
+    </style:style>
+    <style:style style:name="Toc_Col_Num" style:family="table-column">
+      <style:table-column-properties style:column-width="1.2cm"/>
+    </style:style>
+    <style:style style:name="Toc_Col_Title" style:family="table-column">
+      <style:table-column-properties style:column-width="13.8cm"/>
+    </style:style>
+    <style:style style:name="Toc_Col_Page" style:family="table-column">
+      <style:table-column-properties style:column-width="2.0cm"/>
     </style:style>
     <style:style style:name="Tbl_Main" style:family="table">
       <style:table-properties style:width="17cm" table:align="margins" fo:margin-top="0.15cm" fo:margin-bottom="0.25cm"/>
@@ -471,9 +527,20 @@ export async function generatePdOdt(
   </office:font-face-decls>
   <office:automatic-styles>
     <style:page-layout style:name="pm1">
-      <style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" fo:margin-top="1.5cm" fo:margin-bottom="1.8cm" fo:margin-left="2cm" fo:margin-right="2cm"/>
+      <style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" fo:margin-top="1.5cm" fo:margin-bottom="1.6cm" fo:margin-left="2cm" fo:margin-right="2cm"/>
       <style:header-style><style:header-footer-properties fo:min-height="1.8cm" fo:margin-bottom="0.35cm"/></style:header-style>
+      <style:footer-style><style:header-footer-properties fo:min-height="0.8cm" fo:margin-top="0.25cm"/></style:footer-style>
     </style:page-layout>
+    <style:style style:name="Ftr_Tbl" style:family="table">
+      <style:table-properties style:width="17cm" table:align="margins"/>
+    </style:style>
+    <style:style style:name="Ftr_Col" style:family="table-column">
+      <style:table-column-properties style:column-width="4.25cm"/>
+    </style:style>
+    <style:style style:name="Ftr_P" style:family="paragraph">
+      <style:paragraph-properties fo:text-align="center"/>
+      <style:text-properties style:font-name="Arial" fo:font-size="7.5pt"/>
+    </style:style>
     <style:style style:name="Hdr_Tbl" style:family="table">
       <style:table-properties style:width="17cm" table:align="margins"/>
     </style:style>
@@ -534,6 +601,17 @@ export async function generatePdOdt(
           </table:table-row>
         </table:table>
       </style:header>
+      <style:footer>
+        <table:table table:name="Pie_Oficial" table:style-name="Ftr_Tbl">
+          <table:table-column table:style-name="Ftr_Col" table:number-columns-repeated="4"/>
+          <table:table-row>
+            <table:table-cell table:style-name="Hdr_Cell"><text:p text:style-name="Ftr_P">PC.01-POC.02.F1</text:p></table:table-cell>
+            <table:table-cell table:style-name="Hdr_Cell"><text:p text:style-name="Ftr_P">${escXml(center.editionLabel)}</text:p></table:table-cell>
+            <table:table-cell table:style-name="Hdr_Cell"><text:p text:style-name="Ftr_P">Curso: ${escXml(draft.schoolYear)}</text:p></table:table-cell>
+            <table:table-cell table:style-name="Hdr_Cell"><text:p text:style-name="Ftr_P">Página <text:page-number/> de <text:page-count/></text:p></table:table-cell>
+          </table:table-row>
+        </table:table>
+      </style:footer>
     </style:master-page>
   </office:master-styles>
 </office:document-styles>`;

@@ -17,6 +17,10 @@ export interface POpts {
   spaceBefore?: number; // twips
   spaceAfter?: number; // twips
   color?: string;
+  outlineLevel?: number; // 0 = Heading 1
+  bookmarkId?: number;
+  bookmarkName?: string;
+  rawInnerXml?: string;
 }
 
 export function pXml(text: string, opts: POpts = {}): string {
@@ -24,6 +28,7 @@ export function pXml(text: string, opts: POpts = {}): string {
   const pPrParts: string[] = [];
   if (opts.pageBreakBefore) pPrParts.push("<w:pageBreakBefore/>");
   if (opts.keepWithNext) pPrParts.push("<w:keepNext/>");
+  if (opts.outlineLevel !== undefined) pPrParts.push(`<w:outlineLvl w:val="${opts.outlineLevel}"/>`);
   if (opts.align) pPrParts.push(`<w:jc w:val="${opts.align}"/>`);
   const before = opts.spaceBefore ?? 40;
   const after = opts.spaceAfter ?? 80;
@@ -38,7 +43,40 @@ export function pXml(text: string, opts: POpts = {}): string {
   if (opts.italic) rPrParts.push("<w:i/>");
   if (opts.color) rPrParts.push(`<w:color w:val="${opts.color}"/>`);
 
-  return `<w:p><w:pPr>${pPrParts.join("")}</w:pPr><w:r><w:rPr>${rPrParts.join("")}</w:rPr><w:t xml:space="preserve">${escXml(text)}</w:t></w:r></w:p>`;
+  const inner =
+    opts.rawInnerXml ??
+    `<w:r><w:rPr>${rPrParts.join("")}</w:rPr><w:t xml:space="preserve">${escXml(text)}</w:t></w:r>`;
+
+  const bmStart =
+    opts.bookmarkId !== undefined && opts.bookmarkName
+      ? `<w:bookmarkStart w:id="${opts.bookmarkId}" w:name="${escXml(opts.bookmarkName)}"/>`
+      : "";
+  const bmEnd =
+    opts.bookmarkId !== undefined && opts.bookmarkName
+      ? `<w:bookmarkEnd w:id="${opts.bookmarkId}"/>`
+      : "";
+
+  return `<w:p><w:pPr>${pPrParts.join("")}</w:pPr>${bmStart}${inner}${bmEnd}</w:p>`;
+}
+
+export function tocHyperlinkRunXml(label: string, anchor: string, bold = false, sizePt = 9): string {
+  const sz = Math.round(sizePt * 2);
+  const rPr = `<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>${bold ? "<w:b/>" : ""}</w:rPr>`;
+  return `<w:hyperlink w:anchor="${escXml(anchor)}" w:history="1"><w:r>${rPr}<w:t xml:space="preserve">${escXml(label)}</w:t></w:r></w:hyperlink>`;
+}
+
+export function tocPageRefXml(anchor: string, fallbackPage: string, sizePt = 9): string {
+  const sz = Math.round(sizePt * 2);
+  const rPr = `<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/><w:b/></w:rPr>`;
+  return (
+    `<w:hyperlink w:anchor="${escXml(anchor)}" w:history="1">` +
+    `<w:r>${rPr}<w:fldChar w:fldCharType="begin"/></w:r>` +
+    `<w:r>${rPr}<w:instrText xml:space="preserve"> PAGEREF ${escXml(anchor)} \\h </w:instrText></w:r>` +
+    `<w:r>${rPr}<w:fldChar w:fldCharType="separate"/></w:r>` +
+    `<w:r>${rPr}<w:t>${escXml(fallbackPage)}</w:t></w:r>` +
+    `<w:r>${rPr}<w:fldChar w:fldCharType="end"/></w:r>` +
+    `</w:hyperlink>`
+  );
 }
 
 export function bulletXml(text: string, sizePt = 10): string {
@@ -47,6 +85,7 @@ export function bulletXml(text: string, sizePt = 10): string {
 
 export interface CellDef {
   lines: string[];
+  rawInnerXmlLines?: string[];
   bold?: boolean;
   align?: "left" | "center" | "right";
   shading?: string; // hex e.g. 'EAF0F6'
@@ -89,17 +128,31 @@ export function tableXml(rows: CellDef[][], colWidthsDxa?: number[]): string {
             tcPrParts.push(`<w:shd w:val="clear" w:color="auto" w:fill="${c.shading}"/>`);
           }
           const lines = c.lines.length > 0 ? c.lines : [""];
-          const ps = lines
-            .map((line) =>
-              pXml(line, {
-                bold: c.bold,
-                align: c.align ?? "left",
-                sizePt: c.sizePt ?? 9,
-                spaceBefore: 20,
-                spaceAfter: 20,
-              })
-            )
-            .join("");
+          const ps =
+            c.rawInnerXmlLines && c.rawInnerXmlLines.length > 0
+              ? c.rawInnerXmlLines
+                  .map((raw) =>
+                    pXml("", {
+                      bold: c.bold,
+                      align: c.align ?? "left",
+                      sizePt: c.sizePt ?? 9,
+                      spaceBefore: 20,
+                      spaceAfter: 20,
+                      rawInnerXml: raw,
+                    })
+                  )
+                  .join("")
+              : lines
+                  .map((line) =>
+                    pXml(line, {
+                      bold: c.bold,
+                      align: c.align ?? "left",
+                      sizePt: c.sizePt ?? 9,
+                      spaceBefore: 20,
+                      spaceAfter: 20,
+                    })
+                  )
+                  .join("");
           return `<w:tc><w:tcPr>${tcPrParts.join("")}</w:tcPr>${ps}</w:tc>`;
         })
         .join("");

@@ -26,6 +26,11 @@ describe("LibreOffice ODT generator & custom evaluation instruments", () => {
     expect(stylesXml).toContain("PC.01-POC.02");
     expect(stylesXml).toContain('fo:font-size="7pt"');
     expect(stylesXml).toContain('style:column-width="9.2cm"');
+    expect(stylesXml).toContain("Pie_Oficial");
+    expect(stylesXml).toContain(`Curso: ${draft.schoolYear}`);
+    expect(contentXml).toContain('xlink:href="#sec_1"');
+    expect(contentXml).toContain('<text:bookmark-ref text:reference-format="page" text:ref-name="sec_14"');
+    expect(contentXml).toContain('<text:bookmark-start text:name="sec_14"/>');
     expect(contentXml).toContain("Prueba práctica de taller (6%)");
     expect(contentXml).toContain("Rúbrica de producto (4%)");
     expect(contentXml).toContain("TABLA DE PESOS: RA / UT (%) / AE");
