@@ -80,7 +80,7 @@ export function tocPageRefXml(anchor: string, fallbackPage: string, sizePt = 9):
 }
 
 export function bulletXml(text: string, sizePt = 10): string {
-  return pXml(`•  ${text}`, { sizePt, spaceBefore: 20, spaceAfter: 60 });
+  return pXml(`•  ${text}`, { sizePt, align: "both", spaceBefore: 20, spaceAfter: 60 });
 }
 
 export interface CellDef {
@@ -134,7 +134,7 @@ export function tableXml(rows: CellDef[][], colWidthsDxa?: number[]): string {
                   .map((raw) =>
                     pXml("", {
                       bold: c.bold,
-                      align: c.align ?? "left",
+                      align: c.align ?? "center",
                       sizePt: c.sizePt ?? 9,
                       spaceBefore: 20,
                       spaceAfter: 20,
@@ -146,7 +146,7 @@ export function tableXml(rows: CellDef[][], colWidthsDxa?: number[]): string {
                   .map((line) =>
                     pXml(line, {
                       bold: c.bold,
-                      align: c.align ?? "left",
+                      align: c.align ?? "center",
                       sizePt: c.sizePt ?? 9,
                       spaceBefore: 20,
                       spaceAfter: 20,

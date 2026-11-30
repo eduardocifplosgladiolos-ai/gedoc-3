@@ -116,13 +116,13 @@ export async function generatePdDocx(
 
   // ---- APARTADO 1 ----
   parts.push(pXml("1. Unidad de competencia del módulo y competencias profesionales, personales y sociales asociadas al módulo", { bold: true, sizePt: 11, pageBreakBefore: true, keepWithNext: true, spaceAfter: 100, outlineLevel: 0, bookmarkId: 1, bookmarkName: "sec_1" }));
-  if (curriculum.competenceUnit) parts.push(pXml(curriculum.competenceUnit, { bold: true, sizePt: 10 }));
-  parts.push(pXml("A este módulo se le asocian las siguientes competencias:", { sizePt: 10 }));
-  for (const c of curriculum.competencies) parts.push(pXml(c, { sizePt: 9.5, spaceAfter: 40 }));
+  if (curriculum.competenceUnit) parts.push(pXml(curriculum.competenceUnit, { bold: true, sizePt: 10, align: "both" }));
+  parts.push(pXml("A este módulo se le asocian las siguientes competencias:", { sizePt: 10, align: "both" }));
+  for (const c of curriculum.competencies) parts.push(pXml(c, { sizePt: 9.5, align: "both", spaceAfter: 40 }));
 
   // ---- APARTADO 2 ----
   parts.push(pXml("2. Objetivos del módulo", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160, spaceAfter: 80, outlineLevel: 0, bookmarkId: 2, bookmarkName: "sec_2" }));
-  for (const o of curriculum.objectives) parts.push(pXml(o, { sizePt: 9.5, spaceAfter: 40 }));
+  for (const o of curriculum.objectives) parts.push(pXml(o, { sizePt: 9.5, align: "both", spaceAfter: 40 }));
 
   if (curriculum.competencies.length > 0 || curriculum.objectives.length > 0) {
     parts.push(pXml("Anexo I: Relación de Competencias y Objetivos asociados al módulo", { bold: true, sizePt: 10, keepWithNext: true, spaceBefore: 100 }));
@@ -160,7 +160,7 @@ export async function generatePdDocx(
     parts.push(pXml(`${ra.number}. ${ra.title}`, { bold: true, sizePt: 10, keepWithNext: true, spaceBefore: 100 }));
     parts.push(pXml("Criterios de evaluación:", { italic: true, sizePt: 9.5, spaceAfter: 30 }));
     for (const ce of ra.ces) {
-      parts.push(pXml(`${ce.letter}) ${ce.text}`, { sizePt: 9.5, spaceBefore: 10, spaceAfter: 25 }));
+      parts.push(pXml(`${ce.letter}) ${ce.text}`, { sizePt: 9.5, align: "both", spaceBefore: 10, spaceAfter: 25 }));
     }
   }
   if (curriculum.basicContents.length > 0) {
@@ -183,7 +183,7 @@ export async function generatePdDocx(
 
   // ---- APARTADO 6 ----
   parts.push(pXml("6. Procedimientos e instrumentos de evaluación con criterios de calificación", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160, outlineLevel: 0, bookmarkId: 6, bookmarkName: "sec_6" }));
-  parts.push(pXml("Con el fin de asignar al alumnado la calificación final se tendrá en cuenta:", { sizePt: 10 }));
+  parts.push(pXml("Con el fin de asignar al alumnado la calificación final se tendrá en cuenta:", { sizePt: 10, align: "both" }));
   for (const [label, pct] of Object.entries(validation.instrumentTotals)) {
     parts.push(bulletXml(`${label}: ${pct}% de la nota final.`));
   }
@@ -197,7 +197,7 @@ export async function generatePdDocx(
   parts.push(bulletXml(fillPlaceholders(center.dualAccessTemplate.keyModulesCondition, ph), 9.5));
   parts.push(bulletXml(fillPlaceholders(center.dualAccessTemplate.lossEvalCondition, ph), 9.5));
   parts.push(bulletXml(fillPlaceholders(center.dualAccessTemplate.accidentCondition, ph), 9.5));
-  parts.push(pXml(center.dualAccessTemplate.clarificationNote, { italic: true, sizePt: 9.5 }));
+  parts.push(pXml(center.dualAccessTemplate.clarificationNote, { italic: true, sizePt: 9.5, align: "both" }));
 
   parts.push(pXml("6.2 Medidas de recuperación", { bold: true, sizePt: 10, keepWithNext: true, spaceBefore: 100 }));
   for (const t of center.recoveryText) parts.push(bulletXml(t, 9.5));

@@ -31,6 +31,8 @@ describe("LibreOffice ODT generator & custom evaluation instruments", () => {
     expect(contentXml).toContain('xlink:href="#sec_1"');
     expect(contentXml).toContain('<text:bookmark-ref text:reference-format="page" text:ref-name="sec_14"');
     expect(contentXml).toContain('<text:bookmark-start text:name="sec_14"/>');
+    expect(contentXml).toContain('fo:text-align="justify"');
+    expect(contentXml).toContain('style:vertical-align="middle"');
     expect(contentXml).toContain("Prueba práctica de taller (6%)");
     expect(contentXml).toContain("Rúbrica de producto (4%)");
     expect(contentXml).toContain("TABLA DE PESOS: RA / UT (%) / AE");

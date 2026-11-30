@@ -442,7 +442,7 @@ export async function generatePdOdt(
   </office:font-face-decls>
   <office:automatic-styles>
     <style:style style:name="P_Body" style:family="paragraph">
-      <style:paragraph-properties fo:margin-top="0.06cm" fo:margin-bottom="0.14cm"/>
+      <style:paragraph-properties fo:margin-top="0.06cm" fo:margin-bottom="0.14cm" fo:text-align="justify"/>
       <style:text-properties style:font-name="Arial" fo:font-size="10pt"/>
     </style:style>
     <style:style style:name="P_Bold" style:family="paragraph">
@@ -474,6 +474,7 @@ export async function generatePdOdt(
       <style:text-properties style:font-name="Arial" fo:font-size="10pt" fo:font-style="italic"/>
     </style:style>
     <style:style style:name="P_Cell" style:family="paragraph">
+      <style:paragraph-properties fo:text-align="center"/>
       <style:text-properties style:font-name="Arial" fo:font-size="9pt"/>
     </style:style>
     <style:style style:name="P_Cell_Center" style:family="paragraph">
@@ -500,10 +501,10 @@ export async function generatePdOdt(
       <style:table-properties style:width="17cm" table:align="margins" fo:margin-top="0.15cm" fo:margin-bottom="0.25cm"/>
     </style:style>
     <style:style style:name="Cell_Hdr" style:family="table-cell">
-      <style:table-cell-properties fo:background-color="#E2E8F0" fo:padding="0.14cm" fo:border="0.5pt solid #94A3B8"/>
+      <style:table-cell-properties fo:background-color="#E2E8F0" fo:padding="0.14cm" fo:border="0.5pt solid #94A3B8" style:vertical-align="middle"/>
     </style:style>
     <style:style style:name="Cell_Body" style:family="table-cell">
-      <style:table-cell-properties fo:padding="0.12cm" fo:border="0.5pt solid #CBD5E1"/>
+      <style:table-cell-properties fo:padding="0.12cm" fo:border="0.5pt solid #CBD5E1" style:vertical-align="middle"/>
     </style:style>
   </office:automatic-styles>
   <office:body>

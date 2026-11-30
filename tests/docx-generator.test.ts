@@ -20,6 +20,7 @@ describe("Task 4: Official PC.01-POC.02 F1 DOCX generator", () => {
     expect(docXml).toContain('<w:hyperlink w:anchor="sec_1"');
     expect(docXml).toContain("PAGEREF sec_14 \\h");
     expect(docXml).toContain('<w:bookmarkStart w:id="14" w:name="sec_14"/>');
+    expect(docXml).toContain('<w:jc w:val="both"/>');
     expect(docXml).toContain('w:ascii="Arial"');
     expect(docXml).toContain("17 al 21 de mayo de 2027");
     expect(docXml).toContain("140 h centro + 83 h DUAL");
