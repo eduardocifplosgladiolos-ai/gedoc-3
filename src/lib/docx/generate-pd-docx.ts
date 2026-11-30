@@ -8,8 +8,10 @@ import type {
   PdDraft,
 } from "../types";
 import { validateDraft } from "../validator";
+import { loadSection12And13Logos } from "../pd-logos";
 import {
   bulletXml,
+  inlineImageRunXml,
   pXml,
   tableXml,
   tocHyperlinkRunXml,
@@ -450,6 +452,29 @@ export async function generatePdDocx(
   parts.push(tableXml(weightRows));
 
   // ---- APARTADOS 12, 13, 14 ----
+  const secLogos = loadSection12And13Logos();
+  const extraRels: string[] = [];
+  secLogos.values.forEach((icon, idx) => {
+    if (!icon.buffer) return;
+    const rId = `rId${21 + idx}`;
+    zip.file(`word/media/${icon.filename}`, icon.buffer);
+    extraRels.push(
+      `<Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${icon.filename}"/>`
+    );
+  });
+  if (secLogos.redInnovas.buffer) {
+    zip.file(`word/media/${secLogos.redInnovas.filename}`, secLogos.redInnovas.buffer);
+    extraRels.push(
+      `<Relationship Id="rId26" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${secLogos.redInnovas.filename}"/>`
+    );
+  }
+  const docRelsFile = zip.file("word/_rels/document.xml.rels");
+  if (docRelsFile && extraRels.length > 0) {
+    let relsXml = await docRelsFile.async("string");
+    relsXml = relsXml.replace("</Relationships>", `${extraRels.join("")}</Relationships>`);
+    zip.file("word/_rels/document.xml.rels", relsXml);
+  }
+
   parts.push(pXml("12. Tratamiento transversal de la Educación en Valores", { bold: true, sizePt: 11, keepWithNext: true, spaceBefore: 160, outlineLevel: 0, bookmarkId: 12, bookmarkName: "sec_12" }));
   parts.push(
     tableXml(
@@ -457,13 +482,28 @@ export async function generatePdDocx(
         [
           { lines: ["Nº"], bold: true, align: "center", shading: "E2E8F0" },
           { lines: ["Valor"], bold: true, shading: "E2E8F0" },
+          { lines: ["Logo"], bold: true, align: "center", shading: "E2E8F0" },
+          { lines: ["UT / Activ. E-A"], bold: true, align: "center", shading: "E2E8F0" },
         ],
-        ...center.values.map((v) => [
-          { lines: [String(v.number)], bold: true, align: "center" as const },
-          { lines: [v.title] },
-        ]),
+        ...center.values.map((v, idx) => {
+          const icon = secLogos.values[idx];
+          const rId = `rId${21 + idx}`;
+          return [
+            { lines: [String(v.number)], bold: true, align: "center" as const },
+            { lines: [v.title] },
+            icon?.buffer
+              ? {
+                  lines: ["Logo"],
+                  rawInnerXmlLines: [
+                    inlineImageRunXml(rId, icon.widthCm, icon.heightCm, 100 + idx, icon.key),
+                  ],
+                }
+              : { lines: ["—"] },
+            { lines: ["—"] },
+          ];
+        }),
       ],
-      [900, 8460]
+      [750, 4810, 1400, 2400]
     )
   );
 
@@ -473,14 +513,31 @@ export async function generatePdDocx(
       [
         [
           { lines: ["Nº"], bold: true, align: "center", shading: "E2E8F0" },
+          { lines: ["Logo de la red"], bold: true, align: "center", shading: "E2E8F0" },
           { lines: ["Eje Temático"], bold: true, shading: "E2E8F0" },
+          { lines: ["Módulos"], bold: true, align: "center", shading: "E2E8F0" },
         ],
-        ...center.networks.map((n) => [
+        ...center.networks.map((n, idx) => [
           { lines: [String(n.number)], bold: true, align: "center" as const },
+          secLogos.redInnovas.buffer
+            ? {
+                lines: ["RED InnovAS"],
+                rawInnerXmlLines: [
+                  inlineImageRunXml(
+                    "rId26",
+                    secLogos.redInnovas.widthCm,
+                    secLogos.redInnovas.heightCm,
+                    200 + idx,
+                    `redInnovas${idx + 1}`
+                  ),
+                ],
+              }
+            : { lines: ["RED InnovAS"] },
           { lines: [n.title] },
+          { lines: [curriculum.acronym], bold: true },
         ]),
       ],
-      [900, 8460]
+      [750, 1650, 5260, 1700]
     )
   );
 

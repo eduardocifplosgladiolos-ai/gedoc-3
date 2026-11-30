@@ -65,6 +65,32 @@ export function tocHyperlinkRunXml(label: string, anchor: string, bold = false, 
   return `<w:hyperlink w:anchor="${escXml(anchor)}" w:history="1"><w:r>${rPr}<w:t xml:space="preserve">${escXml(label)}</w:t></w:r></w:hyperlink>`;
 }
 
+export function inlineImageRunXml(
+  rId: string,
+  widthCm: number,
+  heightCm: number,
+  docPrId: number,
+  name: string
+): string {
+  const cx = Math.round(widthCm * 360000);
+  const cy = Math.round(heightCm * 360000);
+  return (
+    `<w:r><w:drawing>` +
+    `<wp:inline distT="0" distB="0" distL="0" distR="0">` +
+    `<wp:extent cx="${cx}" cy="${cy}"/>` +
+    `<wp:effectExtent l="0" t="0" r="0" b="0"/>` +
+    `<wp:docPr id="${docPrId}" name="${escXml(name)}"/>` +
+    `<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>` +
+    `<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">` +
+    `<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">` +
+    `<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">` +
+    `<pic:nvPicPr><pic:cNvPr id="${docPrId}" name="${escXml(name)}"/><pic:cNvPicPr/></pic:nvPicPr>` +
+    `<pic:blipFill><a:blip r:embed="${escXml(rId)}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>` +
+    `<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>` +
+    `</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`
+  );
+}
+
 export function tocPageRefXml(anchor: string, fallbackPage: string, sizePt = 9): string {
   const sz = Math.round(sizePt * 2);
   const rPr = `<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/><w:b/></w:rPr>`;

@@ -9,6 +9,7 @@ import type {
 } from "../types";
 import { validateDraft } from "../validator";
 import { escXml } from "../docx/xml-helpers";
+import { loadSection12And13Logos } from "../pd-logos";
 
 function fillPlaceholders(template: string, map: Record<string, string>): string {
   let out = template;
@@ -58,6 +59,52 @@ function odtTocTable(
     .join("");
 
   return `<table:table table:name="Tabla_Indice" table:style-name="Tbl_Main">${cols}${hdrRow}${bodyRows}</table:table>`;
+}
+
+function odtImageParagraph(href: string, widthCm: number, heightCm: number): string {
+  return `<text:p text:style-name="P_Cell_Center"><draw:frame text:anchor-type="as-char" svg:width="${widthCm}cm" svg:height="${heightCm}cm"><draw:image xlink:href="${escXml(href)}" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame></text:p>`;
+}
+
+interface OdtRichCell {
+  text?: string;
+  rawParagraphXml?: string;
+  style?: string;
+}
+
+function odtRichTable(
+  name: string,
+  headers: string[],
+  rows: (string | OdtRichCell)[][],
+  colStyles: string[]
+): string {
+  const cols = colStyles.map((s) => `<table:table-column table:style-name="${escXml(s)}"/>`).join("");
+  const hdrRow = `<table:table-row>${headers
+    .map(
+      (h) =>
+        `<table:table-cell table:style-name="Cell_Hdr" office:value-type="string"><text:p text:style-name="P_Cell_Bold">${escXml(h)}</text:p></table:table-cell>`
+    )
+    .join("")}</table:table-row>`;
+
+  const bodyRows = rows
+    .map(
+      (r) =>
+        `<table:table-row>${r
+          .map((cell) => {
+            if (typeof cell !== "string" && cell.rawParagraphXml) {
+              return `<table:table-cell table:style-name="Cell_Body" office:value-type="string">${cell.rawParagraphXml}</table:table-cell>`;
+            }
+            const txt = typeof cell === "string" ? cell : cell.text || "";
+            const st = typeof cell === "string" ? "P_Cell" : cell.style || "P_Cell";
+            const lines = txt.split("\n").filter((l, i, arr) => l.length > 0 || arr.length === 1);
+            return `<table:table-cell table:style-name="Cell_Body" office:value-type="string">${lines
+              .map((l) => `<text:p text:style-name="${st}">${escXml(l)}</text:p>`)
+              .join("")}</table:table-cell>`;
+          })
+          .join("")}</table:table-row>`
+    )
+    .join("");
+
+  return `<table:table table:name="${escXml(name)}" table:style-name="Tbl_Main">${cols}${hdrRow}${bodyRows}</table:table>`;
 }
 
 function odtTable(
@@ -115,6 +162,7 @@ export async function generatePdOdt(
   const logo1 = await tplZip.file("word/media/image1.png")?.async("nodebuffer");
   const logo2 = await tplZip.file("word/media/image2.png")?.async("nodebuffer");
   const logo3 = await tplZip.file("word/media/image5.jpg")?.async("nodebuffer");
+  const secLogos = loadSection12And13Logos();
 
   const body: string[] = [];
 
@@ -418,10 +466,47 @@ export async function generatePdOdt(
 
   // Apartados 12, 13, 14
   body.push(odtSectionHeading("12. Tratamiento transversal de la Educación en Valores", "sec_12", "P_Heading"));
-  body.push(odtTable("Tabla_Valores", ["Nº", "Valor"], center.values.map((v) => [String(v.number), v.title]), 2));
+  body.push(
+    odtRichTable(
+      "Tabla_Valores",
+      ["Nº", "Valor", "Logo", "UT / Activ. E-A"],
+      center.values.map((v, idx) => {
+        const icon = secLogos.values[idx];
+        return [
+          { text: String(v.number), style: "P_Cell_Center" },
+          v.title,
+          icon?.buffer
+            ? { rawParagraphXml: odtImageParagraph(`Pictures/${icon.filename}`, icon.widthCm, icon.heightCm) }
+            : "—",
+          "—",
+        ];
+      }),
+      ["Val_Col_Num", "Val_Col_Title", "Val_Col_Logo", "Val_Col_Ut"]
+    )
+  );
 
   body.push(odtSectionHeading("13. Concreción de los planes, redes y proyectos del centro", "sec_13", "P_Heading"));
-  body.push(odtTable("Tabla_Redes", ["Nº", "Eje Temático"], center.networks.map((n) => [String(n.number), n.title]), 2));
+  body.push(
+    odtRichTable(
+      "Tabla_Redes",
+      ["Nº", "Logo de la red", "Eje Temático", "Módulos"],
+      center.networks.map((n) => [
+        { text: String(n.number), style: "P_Cell_Center" },
+        secLogos.redInnovas.buffer
+          ? {
+              rawParagraphXml: odtImageParagraph(
+                `Pictures/${secLogos.redInnovas.filename}`,
+                secLogos.redInnovas.widthCm,
+                secLogos.redInnovas.heightCm
+              ),
+            }
+          : "RED InnovAS",
+        n.title,
+        curriculum.acronym,
+      ]),
+      ["Net_Col_Num", "Net_Col_Logo", "Net_Col_Title", "Net_Col_Mod"]
+    )
+  );
 
   body.push(odtSectionHeading("14. Materiales, recursos didácticos y referencias bibliográficas", "sec_14", "P_Heading"));
   for (const s of draft.spaces) body.push(odtP(`• Espacio: ${s}`));
@@ -434,6 +519,8 @@ export async function generatePdOdt(
   xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0"
   xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"
   xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"
+  xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"
+  xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0"
   xmlns:xlink="http://www.w3.org/1999/xlink"
   xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"
   office:version="1.2">
@@ -496,6 +583,30 @@ export async function generatePdOdt(
     </style:style>
     <style:style style:name="Toc_Col_Page" style:family="table-column">
       <style:table-column-properties style:column-width="2.0cm"/>
+    </style:style>
+    <style:style style:name="Val_Col_Num" style:family="table-column">
+      <style:table-column-properties style:column-width="1.2cm"/>
+    </style:style>
+    <style:style style:name="Val_Col_Title" style:family="table-column">
+      <style:table-column-properties style:column-width="9.0cm"/>
+    </style:style>
+    <style:style style:name="Val_Col_Logo" style:family="table-column">
+      <style:table-column-properties style:column-width="2.3cm"/>
+    </style:style>
+    <style:style style:name="Val_Col_Ut" style:family="table-column">
+      <style:table-column-properties style:column-width="4.5cm"/>
+    </style:style>
+    <style:style style:name="Net_Col_Num" style:family="table-column">
+      <style:table-column-properties style:column-width="1.2cm"/>
+    </style:style>
+    <style:style style:name="Net_Col_Logo" style:family="table-column">
+      <style:table-column-properties style:column-width="2.8cm"/>
+    </style:style>
+    <style:style style:name="Net_Col_Title" style:family="table-column">
+      <style:table-column-properties style:column-width="10.0cm"/>
+    </style:style>
+    <style:style style:name="Net_Col_Mod" style:family="table-column">
+      <style:table-column-properties style:column-width="3.0cm"/>
     </style:style>
     <style:style style:name="Tbl_Main" style:family="table">
       <style:table-properties style:width="17cm" table:align="margins" fo:margin-top="0.15cm" fo:margin-bottom="0.25cm"/>
@@ -624,6 +735,12 @@ export async function generatePdOdt(
     ...(logo1 ? [`<manifest:file-entry manifest:full-path="Pictures/logo1.png" manifest:media-type="image/png"/>`] : []),
     ...(logo2 ? [`<manifest:file-entry manifest:full-path="Pictures/logo2.png" manifest:media-type="image/png"/>`] : []),
     ...(logo3 ? [`<manifest:file-entry manifest:full-path="Pictures/logo3.jpg" manifest:media-type="image/jpeg"/>`] : []),
+    ...secLogos.values
+      .filter((l) => l.buffer)
+      .map((l) => `<manifest:file-entry manifest:full-path="Pictures/${l.filename}" manifest:media-type="image/png"/>`),
+    ...(secLogos.redInnovas.buffer
+      ? [`<manifest:file-entry manifest:full-path="Pictures/${secLogos.redInnovas.filename}" manifest:media-type="image/png"/>`]
+      : []),
   ];
 
   const manifestXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -639,6 +756,12 @@ export async function generatePdOdt(
   if (logo1) odt.file("Pictures/logo1.png", logo1);
   if (logo2) odt.file("Pictures/logo2.png", logo2);
   if (logo3) odt.file("Pictures/logo3.jpg", logo3);
+  for (const icon of secLogos.values) {
+    if (icon.buffer) odt.file(`Pictures/${icon.filename}`, icon.buffer);
+  }
+  if (secLogos.redInnovas.buffer) {
+    odt.file(`Pictures/${secLogos.redInnovas.filename}`, secLogos.redInnovas.buffer);
+  }
 
   return odt.generateAsync({ type: "nodebuffer", compression: "DEFLATE" });
 }

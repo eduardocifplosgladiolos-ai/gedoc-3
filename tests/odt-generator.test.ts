@@ -23,6 +23,9 @@ describe("LibreOffice ODT generator & custom evaluation instruments", () => {
     expect(zip.file("Pictures/logo1.png")).toBeTruthy();
     expect(zip.file("Pictures/logo2.png")).toBeTruthy();
     expect(zip.file("Pictures/logo3.jpg")).toBeTruthy();
+    expect(zip.file("Pictures/val-1.png")).toBeTruthy();
+    expect(zip.file("Pictures/val-5.png")).toBeTruthy();
+    expect(zip.file("Pictures/red-innovas.png")).toBeTruthy();
     expect(stylesXml).toContain("PC.01-POC.02");
     expect(stylesXml).toContain('fo:font-size="7pt"');
     expect(stylesXml).toContain('style:column-width="9.2cm"');
