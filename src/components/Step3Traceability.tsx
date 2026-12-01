@@ -1,6 +1,9 @@
 "use client";
 
+import { useState } from "react";
+import { LayoutList, Network } from "lucide-react";
 import type { CeAssignment, CurriculumModule, UnitOfWork, ValidationResult } from "@/lib/types";
+import { TraceabilityVisualizer } from "./TraceabilityVisualizer";
 
 interface Props {
   curriculum: CurriculumModule;
@@ -8,6 +11,7 @@ interface Props {
   assignments: CeAssignment[];
   validation: ValidationResult;
   onChangeAssignments: (assignments: CeAssignment[]) => void;
+  onGoToUnits?: () => void;
   onBack: () => void;
   onNext: () => void;
 }
@@ -18,9 +22,12 @@ export function Step3Traceability({
   assignments,
   validation,
   onChangeAssignments,
+  onGoToUnits,
   onBack,
   onNext,
 }: Props) {
+  const [mode, setMode] = useState<"assign" | "visual">("assign");
+
   function assignCe(raNumber: number, ceLetter: string, unitId: string) {
     const rest = assignments.filter(
       (a) => !(a.raNumber === raNumber && a.ceLetter === ceLetter)
@@ -43,15 +50,54 @@ export function Step3Traceability({
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight text-zinc-900">
-          3. Trazabilidad de Criterios de Evaluación (Centro vs. DUAL)
-        </h1>
-        <p className="mt-1 text-sm text-zinc-600">
-          Asigna cada CE a su UT del centro o a la UT de FEOE/DUAL. Los criterios sin asignar se marcan en ámbar.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-semibold tracking-tight text-zinc-900">
+            3. Trazabilidad de Criterios de Evaluación (Centro vs. DUAL)
+          </h1>
+          <p className="mt-1 text-sm text-zinc-600">
+            Asigna cada CE a su UT del centro o a la UT de FEOE/DUAL y comprueba el mapa visual completo antes de exportar.
+          </p>
+        </div>
+
+        <div className="inline-flex rounded-xl border border-zinc-200 bg-white p-1">
+          <button
+            type="button"
+            onClick={() => setMode("assign")}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              mode === "assign"
+                ? "bg-blue-600 text-white"
+                : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
+            }`}
+          >
+            <LayoutList className="h-3.5 w-3.5" />
+            Asignar CEs
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("visual")}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              mode === "visual"
+                ? "bg-blue-600 text-white"
+                : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
+            }`}
+          >
+            <Network className="h-3.5 w-3.5" />
+            Mapa visual (3 vistas)
+          </button>
+        </div>
       </div>
 
+      {mode === "visual" ? (
+        <TraceabilityVisualizer
+          curriculum={curriculum}
+          units={units}
+          assignments={assignments}
+          validation={validation}
+          onJumpToEditor={() => setMode("assign")}
+          onJumpToUnits={onGoToUnits || onBack}
+        />
+      ) : (
       <div className="space-y-4">
         {curriculum.ras.map((ra) => {
           const raSum = validation.raSummaries.find((s) => s.raNumber === ra.number);
@@ -116,6 +162,7 @@ export function Step3Traceability({
           );
         })}
       </div>
+      )}
 
       <div className="flex items-center justify-between pt-2">
         <button

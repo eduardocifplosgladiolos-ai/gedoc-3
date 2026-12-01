@@ -226,6 +226,7 @@ export default function HomePage() {
             onChangeAssignments={(ceAssignments) =>
               setDraft((prev) => ({ ...prev, ceAssignments }))
             }
+            onGoToUnits={() => setStep(2)}
             onBack={() => setStep(2)}
             onNext={() => setStep(4)}
           />
