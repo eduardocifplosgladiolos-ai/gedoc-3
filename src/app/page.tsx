@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { getCalendar, getCatalog, getCurriculumById } from "@/lib/catalog";
+import { getCalendar, getCatalog, getCenterDefaults, getCurriculumById } from "@/lib/catalog";
 import { loadDraftFromStorage, saveDraftToStorage } from "@/lib/storage";
+import { PD_SECTIONS } from "@/lib/pd-sections";
 import type { CurriculumModule, PdDraft } from "@/lib/types";
 import { createEmptyDraft, createPresetDraft, validateDraft } from "@/lib/validator";
 import { Step1Start } from "@/components/Step1Start";
 import { Step2Units } from "@/components/Step2Units";
 import { Step3Traceability } from "@/components/Step3Traceability";
 import { Step4Export } from "@/components/Step4Export";
+import { SectionEditor } from "@/components/SectionEditor";
 import { ValidationBar } from "@/components/ValidationBar";
 import { hasSeenOnboarding, OnboardingTour } from "@/components/OnboardingTour";
 
@@ -27,7 +29,9 @@ export default function HomePage() {
     [baseCatalog, importedModules]
   );
   const defaultCalendar = useMemo(() => getCalendar(), []);
+  const centerDefaults = useMemo(() => getCenterDefaults(), []);
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
+  const [activeSection, setActiveSection] = useState<number | null>(null);
   const [draft, setDraft] = useState<PdDraft>(() => createEmptyDraft(baseCatalog[0]));
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
@@ -101,19 +105,22 @@ export default function HomePage() {
           <aside className="lg:sticky lg:top-20">
             <nav
               aria-label="Pasos del asistente"
-              className="rounded-xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-[#181B22]"
+              className="rounded-xl border border-zinc-200 bg-white p-3 lg:max-h-[calc(100vh-5.75rem)] lg:overflow-y-auto dark:border-zinc-800 dark:bg-[#181B22]"
             >
               <p className="px-2.5 pb-2 text-[10px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                 Pasos de elaboración
               </p>
               <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-1">
                 {STEPS.map((s) => {
-                  const active = step === s.num;
+                  const active = activeSection === null && step === s.num;
                   return (
                     <button
                       key={s.num}
                       type="button"
-                      onClick={() => setStep(s.num)}
+                      onClick={() => {
+                        setActiveSection(null);
+                        setStep(s.num);
+                      }}
                       className={`flex items-start gap-2.5 rounded-lg border px-2.5 py-2.5 text-left transition ${
                         active
                           ? "border-blue-600 bg-blue-600 text-white shadow-sm dark:border-blue-500/60 dark:bg-blue-600/20 dark:text-blue-200"
@@ -148,6 +155,87 @@ export default function HomePage() {
                 })}
               </div>
 
+              {/* Lista de apartados editable (Genéricos vs Específicos) */}
+              <div className="mt-3 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+                <p className="px-2.5 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Editor de apartados (1–14)
+                </p>
+
+                <p className="px-2.5 pt-1 pb-1 text-[10px] font-semibold text-violet-600 dark:text-violet-400">
+                  Genéricos (Plantilla)
+                </p>
+                <div className="space-y-0.5">
+                  {PD_SECTIONS.filter((s) => s.scope === "generic").map((s) => {
+                    const isSel = activeSection === s.number;
+                    const edited = Boolean(draft.sectionOverrides?.[s.number]?.trim());
+                    return (
+                      <button
+                        key={s.number}
+                        type="button"
+                        onClick={() => {
+                          setActiveSection(s.number);
+                          window.scrollTo({ top: 0, behavior: "smooth" });
+                        }}
+                        className={`flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-[11px] transition ${
+                          isSel
+                            ? "bg-violet-600 font-semibold text-white dark:bg-violet-600/25 dark:text-violet-200"
+                            : "text-zinc-700 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-[#20242E]"
+                        }`}
+                      >
+                        <span className="truncate">
+                          {s.number}. {s.shortTitle}
+                        </span>
+                        {edited && (
+                          <span
+                            title="Editado"
+                            className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                              isSel ? "bg-white dark:bg-violet-300" : "bg-emerald-500"
+                            }`}
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <p className="px-2.5 pt-2.5 pb-1 text-[10px] font-semibold text-blue-600 dark:text-blue-400">
+                  Específicos ({curriculum.acronym})
+                </p>
+                <div className="space-y-0.5">
+                  {PD_SECTIONS.filter((s) => s.scope === "module").map((s) => {
+                    const isSel = activeSection === s.number;
+                    const edited = Boolean(draft.sectionOverrides?.[s.number]?.trim());
+                    return (
+                      <button
+                        key={s.number}
+                        type="button"
+                        onClick={() => {
+                          setActiveSection(s.number);
+                          window.scrollTo({ top: 0, behavior: "smooth" });
+                        }}
+                        className={`flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-[11px] transition ${
+                          isSel
+                            ? "bg-blue-600 font-semibold text-white dark:bg-blue-600/25 dark:text-blue-200"
+                            : "text-zinc-700 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-[#20242E]"
+                        }`}
+                      >
+                        <span className="truncate">
+                          {s.number}. {s.shortTitle}
+                        </span>
+                        {edited && (
+                          <span
+                            title="Editado"
+                            className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                              isSel ? "bg-white dark:bg-blue-300" : "bg-emerald-500"
+                            }`}
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               <div className="mt-3 hidden border-t border-zinc-100 pt-3 text-[11px] text-zinc-500 lg:block dark:border-zinc-800 dark:text-zinc-400">
                 <div className="flex items-center justify-between px-2 py-1">
                   <span>Módulo activo</span>
@@ -171,13 +259,31 @@ export default function HomePage() {
             </nav>
           </aside>
 
-          {/* Contenido del paso activo */}
+          {/* Contenido del paso activo o editor de apartado */}
           <section className="min-w-0">
+        {activeSection !== null ? (
+          <SectionEditor
+            sectionNumber={activeSection}
+            draft={draft}
+            curriculum={curriculum}
+            calendar={calendar}
+            center={centerDefaults}
+            validation={validation}
+            onSelectSection={(n) => setActiveSection(n)}
+            onUpdateDraft={(patch) => setDraft((prev) => ({ ...prev, ...patch }))}
+            onGoToExport={() => {
+              setActiveSection(null);
+              setStep(4);
+            }}
+          />
+        ) : (
+        <>
         {step === 1 && (
           <Step1Start
             catalog={catalog}
             draft={draft}
             curriculum={curriculum}
+            validation={validation}
             onSelectPreset={(id) => setDraft(createPresetDraft(id))}
             onStartFromScratch={(cur) => setDraft(createEmptyDraft(cur))}
             onAddImportedModules={(mods) => {
@@ -203,6 +309,7 @@ export default function HomePage() {
                 schoolYear: schoolYear || prev.schoolYear,
               }))
             }
+            onGoToStep3={() => setStep(3)}
             onNext={() => setStep(2)}
           />
         )}
@@ -242,6 +349,8 @@ export default function HomePage() {
             onUpdateDraft={(patch) => setDraft((prev) => ({ ...prev, ...patch }))}
             onBack={() => setStep(3)}
           />
+        )}
+        </>
         )}
           </section>
         </div>

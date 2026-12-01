@@ -10,6 +10,7 @@ import type {
 import { validateDraft } from "../validator";
 import { escXml } from "../docx/xml-helpers";
 import { loadSection12And13Logos } from "../pd-logos";
+import { parseSectionParagraphs } from "../pd-sections";
 
 function fillPlaceholders(template: string, map: Record<string, string>): string {
   let out = template;
@@ -156,6 +157,19 @@ export async function generatePdOdt(
     FEOE_END: feoeEnd,
   };
 
+  const ov = (num: number): string | null => {
+    const raw = draft.sectionOverrides?.[num];
+    return typeof raw === "string" && raw.trim().length > 0 ? raw : null;
+  };
+  const pushOverrideLines = (num: number) => {
+    const raw = ov(num);
+    if (!raw) return false;
+    for (const p of parseSectionParagraphs(raw)) {
+      body.push(odtP(p.text, p.isSubheading ? "P_Bold" : "P_Body"));
+    }
+    return true;
+  };
+
   // Extract the 3 official header logos from templates/PC01-POC02-F1-base.docx
   const tplPath = path.join(process.cwd(), "templates", "PC01-POC02-F1-base.docx");
   const tplZip = await JSZip.loadAsync(fs.readFileSync(tplPath));
@@ -206,11 +220,15 @@ export async function generatePdOdt(
 
   // Apartados 1, 2, 3
   body.push(odtSectionHeading("1. Unidad de competencia y competencias asociadas al módulo", "sec_1", "P_Heading_Break"));
-  if (curriculum.competenceUnit) body.push(odtP(curriculum.competenceUnit, "P_Bold"));
-  for (const c of curriculum.competencies) body.push(odtP(c));
+  if (!pushOverrideLines(1)) {
+    if (curriculum.competenceUnit) body.push(odtP(curriculum.competenceUnit, "P_Bold"));
+    for (const c of curriculum.competencies) body.push(odtP(c));
+  }
 
   body.push(odtSectionHeading("2. Objetivos del módulo", "sec_2", "P_Heading"));
-  for (const o of curriculum.objectives) body.push(odtP(o));
+  if (!pushOverrideLines(2)) {
+    for (const o of curriculum.objectives) body.push(odtP(o));
+  }
 
   if (curriculum.competencies.length > 0 || curriculum.objectives.length > 0) {
     body.push(odtP("Anexo I: Relación de Competencias y Objetivos asociados al módulo", "P_Bold"));
@@ -238,6 +256,7 @@ export async function generatePdOdt(
   }
 
   body.push(odtSectionHeading("3. Resultados de aprendizaje, criterios de evaluación y contenidos", "sec_3", "P_Heading"));
+  pushOverrideLines(3);
   for (const ra of curriculum.ras) {
     body.push(odtP(`${ra.number}. ${ra.title}`, "P_Bold"));
     for (const ce of ra.ces) body.push(odtP(`${ce.letter}) ${ce.text}`));
@@ -245,39 +264,48 @@ export async function generatePdOdt(
 
   // Apartados 4 y 5
   body.push(odtSectionHeading("4. Adaptaciones de acceso al currículo", "sec_4", "P_Heading"));
-  for (const t of center.adaptationsText) body.push(odtP(t));
+  if (!pushOverrideLines(4)) {
+    for (const t of center.adaptationsText) body.push(odtP(t));
+  }
 
   body.push(odtSectionHeading("5. Metodología didáctica a aplicar", "sec_5", "P_Heading"));
-  for (const t of center.methodologyText) body.push(odtP(t));
-  body.push(odtP("5.1 Modificaciones en casos extraordinarios", "P_Bold"));
-  for (const t of center.extraordinaryText) body.push(odtP(t));
+  if (!pushOverrideLines(5)) {
+    for (const t of center.methodologyText) body.push(odtP(t));
+    body.push(odtP("5.1 Modificaciones en casos extraordinarios", "P_Bold"));
+    for (const t of center.extraordinaryText) body.push(odtP(t));
+  }
 
   // Apartado 6
   body.push(odtSectionHeading("6. Procedimientos e instrumentos de evaluación con criterios de calificación", "sec_6", "P_Heading"));
-  for (const [label, pct] of Object.entries(validation.instrumentTotals)) {
-    body.push(odtP(`• ${label}: ${pct}% de la nota final.`));
+  if (!pushOverrideLines(6)) {
+    for (const [label, pct] of Object.entries(validation.instrumentTotals)) {
+      body.push(odtP(`• ${label}: ${pct}% de la nota final.`));
+    }
+    body.push(odtP("6.1 Condiciones de acceso a la Formación FEOE/DUAL", "P_Bold"));
+    body.push(odtP(`• ${fillPlaceholders(center.dualAccessTemplate.academicCriteria, ph)}`));
+    body.push(odtP(`• ${fillPlaceholders(center.dualAccessTemplate.objectiveCriteria, ph)}`));
+    body.push(odtP(fillPlaceholders(center.dualAccessTemplate.absencesText, ph)));
+    body.push(odtP(`• ${fillPlaceholders(center.dualAccessTemplate.keyModulesCondition, ph)}`));
+    body.push(odtP(`• ${fillPlaceholders(center.dualAccessTemplate.lossEvalCondition, ph)}`));
+    body.push(odtP(`• ${fillPlaceholders(center.dualAccessTemplate.accidentCondition, ph)}`));
+    body.push(odtP(center.dualAccessTemplate.clarificationNote));
+
+    body.push(odtP("6.2 Medidas de recuperación", "P_Bold"));
+    for (const t of center.recoveryText) body.push(odtP(`• ${t}`));
+
+    body.push(odtP("6.3 Alumnado con pérdida de evaluación continua", "P_Bold"));
+    for (const t of center.lossContinuousEvalText) body.push(odtP(fillPlaceholders(t, ph)));
   }
-  body.push(odtP("6.1 Condiciones de acceso a la Formación FEOE/DUAL", "P_Bold"));
-  body.push(odtP(`• ${fillPlaceholders(center.dualAccessTemplate.academicCriteria, ph)}`));
-  body.push(odtP(`• ${fillPlaceholders(center.dualAccessTemplate.objectiveCriteria, ph)}`));
-  body.push(odtP(fillPlaceholders(center.dualAccessTemplate.absencesText, ph)));
-  body.push(odtP(`• ${fillPlaceholders(center.dualAccessTemplate.keyModulesCondition, ph)}`));
-  body.push(odtP(`• ${fillPlaceholders(center.dualAccessTemplate.lossEvalCondition, ph)}`));
-  body.push(odtP(`• ${fillPlaceholders(center.dualAccessTemplate.accidentCondition, ph)}`));
-  body.push(odtP(center.dualAccessTemplate.clarificationNote));
-
-  body.push(odtP("6.2 Medidas de recuperación", "P_Bold"));
-  for (const t of center.recoveryText) body.push(odtP(`• ${t}`));
-
-  body.push(odtP("6.3 Alumnado con pérdida de evaluación continua", "P_Bold"));
-  for (const t of center.lossContinuousEvalText) body.push(odtP(fillPlaceholders(t, ph)));
 
   // Apartado 7
   body.push(odtSectionHeading("7. Procedimientos para valorar el desarrollo de la Programación didáctica", "sec_7", "P_Heading"));
-  for (const t of center.pdEvaluationText) body.push(odtP(t));
+  if (!pushOverrideLines(7)) {
+    for (const t of center.pdEvaluationText) body.push(odtP(t));
+  }
 
   // Apartado 8
   body.push(odtSectionHeading("8. Secuenciación de Unidades de Trabajo por Evaluación", "sec_8", "P_Heading"));
+  pushOverrideLines(8);
   body.push(
     odtTable(
       "Tabla_Secuenciacion",
@@ -313,6 +341,7 @@ export async function generatePdOdt(
 
   // Apartados 9 y 10
   body.push(odtSectionHeading("9. Actividades extraescolares", "sec_9", "P_Heading"));
+  pushOverrideLines(9);
   body.push(
     odtTable(
       "Tabla_Extraescolares",
@@ -326,6 +355,7 @@ export async function generatePdOdt(
     )
   );
   body.push(odtSectionHeading("10. Actividades complementarias", "sec_10", "P_Heading"));
+  pushOverrideLines(10);
   body.push(
     odtTable(
       "Tabla_Complementarias",
@@ -341,6 +371,7 @@ export async function generatePdOdt(
 
   // Apartado 11: Fichas de UTs
   body.push(odtSectionHeading("11. Unidades de Trabajo del módulo", "sec_11", "P_Heading_Break"));
+  pushOverrideLines(11);
   for (const u of draft.units) {
     const unitCes = draft.ceAssignments.filter((a) => a.unitId === u.id);
     const byRa = new Map<number, string[]>();
@@ -466,6 +497,7 @@ export async function generatePdOdt(
 
   // Apartados 12, 13, 14
   body.push(odtSectionHeading("12. Tratamiento transversal de la Educación en Valores", "sec_12", "P_Heading"));
+  pushOverrideLines(12);
   body.push(
     odtRichTable(
       "Tabla_Valores",
@@ -486,6 +518,7 @@ export async function generatePdOdt(
   );
 
   body.push(odtSectionHeading("13. Concreción de los planes, redes y proyectos del centro", "sec_13", "P_Heading"));
+  pushOverrideLines(13);
   body.push(
     odtRichTable(
       "Tabla_Redes",
@@ -512,6 +545,7 @@ export async function generatePdOdt(
   for (const s of draft.spaces) body.push(odtP(`• Espacio: ${s}`));
   for (const m of draft.materials) body.push(odtP(`• Material: ${m}`));
   for (const it of draft.itEquipment) body.push(odtP(`• Equipo TIC: ${it}`));
+  pushOverrideLines(14);
 
   const contentXml = `<?xml version="1.0" encoding="UTF-8"?>
 <office:document-content

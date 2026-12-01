@@ -127,7 +127,30 @@ export interface PdDraft {
   spaces: string[];
   materials: string[];
   itEquipment: string[];
+  /** Custom edited text per apartado number (1..14) for live PD editing & templates */
+  sectionOverrides?: Record<number, string>;
   updatedAt: string;
+}
+
+export type SectionScope = "generic" | "module";
+
+export interface PdSectionMeta {
+  number: number;
+  shortTitle: string;
+  title: string;
+  scope: SectionScope;
+  description: string;
+}
+
+export interface PdTemplateFile {
+  kind: "gedoc3-template";
+  version: 1;
+  name: string;
+  createdAt: string;
+  genericOverrides: Record<number, string>;
+  spaces?: string[];
+  materials?: string[];
+  itEquipment?: string[];
 }
 
 export interface RaWeightSummary {

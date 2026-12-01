@@ -1,14 +1,16 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BookOpen, CalendarDays, FileSpreadsheet, FileUp, FolderOpen, Sparkles } from "lucide-react";
-import type { CalendarConfig, CourseLevel, CurriculumModule, PdDraft } from "@/lib/types";
+import { BookOpen, CalendarDays, FileUp, FolderOpen, Network, Sparkles } from "lucide-react";
+import type { CalendarConfig, CourseLevel, CurriculumModule, PdDraft, ValidationResult } from "@/lib/types";
 import { parseDraftJson } from "@/lib/storage";
+import { TraceabilityVisualizer } from "./TraceabilityVisualizer";
 
 interface Props {
   catalog: CurriculumModule[];
   draft: PdDraft;
   curriculum: CurriculumModule;
+  validation: ValidationResult;
   onSelectPreset: (moduleId: "rsa-0857" | "rte-0854") => void;
   onStartFromScratch: (curriculum: CurriculumModule) => void;
   onAddImportedModules: (modules: CurriculumModule[]) => void;
@@ -20,6 +22,7 @@ interface Props {
   onLoadJsonDraft: (draft: PdDraft) => void;
   onUpdateMeta: (patch: Partial<PdDraft>) => void;
   onApplyCalendar: (calendar: CalendarConfig | undefined, schoolYear?: string) => void;
+  onGoToStep3: () => void;
   onNext: () => void;
 }
 
@@ -27,6 +30,7 @@ export function Step1Start({
   catalog,
   draft,
   curriculum,
+  validation,
   onSelectPreset,
   onStartFromScratch,
   onAddImportedModules,
@@ -34,6 +38,7 @@ export function Step1Start({
   onLoadJsonDraft,
   onUpdateMeta,
   onApplyCalendar,
+  onGoToStep3,
   onNext,
 }: Props) {
   const [busy, setBusy] = useState(false);
@@ -595,14 +600,19 @@ export function Step1Start({
         </div>
       )}
 
-      {/* Visión general rápida de las UTs propuestas */}
-      <div className="rounded-xl border border-zinc-200 bg-white p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      {/* Visión general interactiva: Mapas visuales de trazabilidad */}
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-200 bg-white px-5 py-3.5">
           <div className="flex items-center gap-2">
-            <FileSpreadsheet className="h-4 w-4 text-zinc-500" />
-            <h2 className="text-sm font-semibold text-zinc-900">
-              Visión general actual ({draft.units.length} Unidades de Trabajo)
-            </h2>
+            <Network className="h-4 w-4 text-blue-600" />
+            <div>
+              <h2 className="text-sm font-semibold text-zinc-900">
+                Visión general y mapa de trazabilidad ({draft.units.length} Unidades de Trabajo)
+              </h2>
+              <p className="text-xs text-zinc-500">
+                Explora en vivo cómo se conectan los RAs, las UTs y los instrumentos de evaluación.
+              </p>
+            </div>
           </div>
           <button
             type="button"
@@ -612,22 +622,15 @@ export function Step1Start({
             Continuar a UTs y Pesos →
           </button>
         </div>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {draft.units.map((u) => (
-            <span
-              key={u.id}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs ${
-                u.isDual
-                  ? "border-blue-200 bg-blue-50 text-blue-900"
-                  : "border-zinc-200 bg-zinc-50 text-zinc-700"
-              }`}
-            >
-              <strong>UT {u.number}</strong>
-              <span className="max-w-[180px] truncate">{u.title}</span>
-              <span className="text-zinc-500">· {u.hours}h · {u.weight}%</span>
-            </span>
-          ))}
-        </div>
+
+        <TraceabilityVisualizer
+          curriculum={curriculum}
+          units={draft.units}
+          assignments={draft.ceAssignments}
+          validation={validation}
+          onJumpToEditor={onGoToStep3}
+          onJumpToUnits={onNext}
+        />
       </div>
     </div>
   );
