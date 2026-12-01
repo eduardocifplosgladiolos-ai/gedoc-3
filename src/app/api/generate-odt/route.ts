@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCalendar, getCenterDefaults, getCurriculumById } from "@/lib/catalog";
 import { generatePdOdt } from "@/lib/odt/generate-pd-odt";
+import { incrementUsageStat } from "@/lib/usage-stats";
 import type { PdDraft } from "@/lib/types";
 
 export async function POST(request: Request) {
@@ -28,6 +29,8 @@ export async function POST(request: Request) {
       draft.customCalendar || getCalendar(),
       getCenterDefaults()
     );
+
+    await incrementUsageStat("odt").catch(() => {});
 
     const filename = `${curriculum.acronym}_PD_${draft.schoolYear}.odt`;
     return new NextResponse(new Uint8Array(buffer), {

@@ -11,6 +11,7 @@ interface Props {
   validation: ValidationResult;
   moduleAcronym: string;
   onUpdateDraft: (patch: Partial<PdDraft>) => void;
+  onExportSuccess?: () => void;
   onBack: () => void;
 }
 
@@ -38,6 +39,7 @@ export function Step4Export({
   validation,
   moduleAcronym,
   onUpdateDraft,
+  onExportSuccess,
   onBack,
 }: Props) {
   const [generating, setGenerating] = useState(false);
@@ -104,6 +106,7 @@ export function Step4Export({
           : `${moduleAcronym}_PD_${draft.schoolYear}.${format}`;
       a.click();
       URL.revokeObjectURL(url);
+      onExportSuccess?.();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Error generando el documento.");
     } finally {

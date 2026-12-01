@@ -1,12 +1,24 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, Clock, HelpCircle, Layers, Moon, Scale, Sun } from "lucide-react";
+import {
+  AlertTriangle,
+  BarChart3,
+  CheckCircle2,
+  Clock,
+  HelpCircle,
+  Layers,
+  Moon,
+  Scale,
+  Sun,
+} from "lucide-react";
+import type { UsageStats } from "@/lib/usage-stats";
 import type { ValidationResult } from "@/lib/types";
 
 interface Props {
   validation: ValidationResult;
   moduleAcronym: string;
   schoolYear: string;
+  usageStats?: UsageStats | null;
   theme?: "dark" | "light";
   onToggleTheme?: () => void;
   onOpenTutorial?: () => void;
@@ -16,6 +28,7 @@ export function ValidationBar({
   validation,
   moduleAcronym,
   schoolYear,
+  usageStats,
   theme = "dark",
   onToggleTheme,
   onOpenTutorial,
@@ -91,6 +104,26 @@ export function ValidationBar({
             <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-amber-900 dark:border dark:border-amber-500/35 dark:bg-amber-500/15 dark:text-amber-300">
               <AlertTriangle className="h-3.5 w-3.5" />
               {validation.errors.length} aviso{validation.errors.length === 1 ? "" : "s"}
+            </span>
+          )}
+
+          {usageStats && (
+            <span
+              title={`Contador anónimo (sin datos personales): ${usageStats.visits} visitas · ${usageStats.odt} .odt · ${usageStats.docx} .docx · ${usageStats.mbz} Moodle .mbz`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-zinc-700 tabular-nums dark:border-zinc-700/80 dark:bg-[#1C202A] dark:text-zinc-300"
+            >
+              <BarChart3 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+              <span>
+                <strong className="text-zinc-900 dark:text-zinc-100">{usageStats.visits}</strong>{" "}
+                visitas
+              </span>
+              <span className="opacity-40">·</span>
+              <span>
+                <strong className="text-emerald-700 dark:text-emerald-300">
+                  {usageStats.odt + usageStats.docx + usageStats.mbz}
+                </strong>{" "}
+                gen.
+              </span>
             </span>
           )}
 

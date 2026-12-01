@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCalendar, getCurriculumById } from "@/lib/catalog";
 import { generateMoodleMbz } from "@/lib/moodle/generate-moodle-mbz";
+import { incrementUsageStat } from "@/lib/usage-stats";
 import type { PdDraft } from "@/lib/types";
 
 export async function POST(request: Request) {
@@ -23,6 +24,7 @@ export async function POST(request: Request) {
     }
 
     const buffer = await generateMoodleMbz(draft, curriculum, getCalendar());
+    await incrementUsageStat("mbz").catch(() => {});
     const filename = `${curriculum.acronym}_AulaMoodle_${draft.schoolYear}.mbz`;
 
     return new NextResponse(new Uint8Array(buffer), {

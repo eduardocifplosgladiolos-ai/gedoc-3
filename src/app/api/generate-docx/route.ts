@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCalendar, getCenterDefaults, getCurriculumById } from "@/lib/catalog";
 import { generatePdDocx } from "@/lib/docx/generate-pd-docx";
+import { incrementUsageStat } from "@/lib/usage-stats";
 import type { PdDraft } from "@/lib/types";
 
 export async function POST(request: Request) {
@@ -28,6 +29,8 @@ export async function POST(request: Request) {
       draft.customCalendar || getCalendar(),
       getCenterDefaults()
     );
+
+    await incrementUsageStat("docx").catch(() => {});
 
     const filename = `${curriculum.acronym}_PD_${draft.schoolYear}.docx`;
     return new NextResponse(new Uint8Array(buffer), {

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { getCalendar, getCatalog, getCenterDefaults, getCurriculumById } from "@/lib/catalog";
 import { loadDraftFromStorage, saveDraftToStorage } from "@/lib/storage";
 import { PD_SECTIONS } from "@/lib/pd-sections";
+import type { UsageStats } from "@/lib/usage-stats";
 import type { CurriculumModule, PdDraft } from "@/lib/types";
 import { createEmptyDraft, createPresetDraft, validateDraft } from "@/lib/validator";
 import { Step1Start } from "@/components/Step1Start";
@@ -35,6 +36,17 @@ export default function HomePage() {
   const [draft, setDraft] = useState<PdDraft>(() => createEmptyDraft(baseCatalog[0]));
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [usageStats, setUsageStats] = useState<UsageStats | null>(null);
+
+  async function refreshStats() {
+    try {
+      const res = await fetch("/api/stats", { cache: "no-store" });
+      const data = (await res.json()) as { ok?: boolean; stats?: UsageStats };
+      if (data.ok && data.stats) setUsageStats(data.stats);
+    } catch {
+      // ignore network error
+    }
+  }
 
   useEffect(() => {
     const saved = loadDraftFromStorage();
@@ -51,6 +63,27 @@ export default function HomePage() {
     } catch {
       document.documentElement.classList.add("dark");
     }
+
+    // Count 1 anonymous visit per browser session
+    (async () => {
+      try {
+        const alreadyCounted = window.sessionStorage.getItem("gedoc3_visit_counted") === "1";
+        const res = alreadyCounted
+          ? await fetch("/api/stats", { cache: "no-store" })
+          : await fetch("/api/stats", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ event: "visit" }),
+            });
+        const data = (await res.json()) as { ok?: boolean; stats?: UsageStats };
+        if (data.ok && data.stats) {
+          setUsageStats(data.stats);
+          if (!alreadyCounted) window.sessionStorage.setItem("gedoc3_visit_counted", "1");
+        }
+      } catch {
+        // ignore network errors
+      }
+    })();
   }, []);
 
   function handleToggleTheme() {
@@ -94,6 +127,7 @@ export default function HomePage() {
         validation={validation}
         moduleAcronym={curriculum.acronym}
         schoolYear={draft.schoolYear}
+        usageStats={usageStats}
         theme={theme}
         onToggleTheme={handleToggleTheme}
         onOpenTutorial={() => setShowOnboarding(true)}
@@ -347,6 +381,7 @@ export default function HomePage() {
             validation={validation}
             moduleAcronym={curriculum.acronym}
             onUpdateDraft={(patch) => setDraft((prev) => ({ ...prev, ...patch }))}
+            onExportSuccess={refreshStats}
             onBack={() => setStep(3)}
           />
         )}
