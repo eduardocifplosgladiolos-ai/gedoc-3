@@ -5,9 +5,9 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "GeDoc 3.0 · Gestión Docente · CIFP Los Gladiolos",
+  title: "GeDoc 3.0 · Tarja 3.0 · Gestión Docente · CIFP Los Gladiolos",
   description:
-    "Gestión Docente 3.0: asistente minimalista para crear Programaciones Didácticas oficiales (PC.01-POC.02 F1) y aulas virtuales Moodle con trazabilidad automática.",
+    "Gestión Docente 3.0 (Tarja 3.0): asistente minimalista para crear Programaciones Didácticas oficiales (PC.01-POC.02 F1) y aulas virtuales Moodle con trazabilidad automática.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

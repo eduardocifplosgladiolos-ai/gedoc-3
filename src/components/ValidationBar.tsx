@@ -57,7 +57,9 @@ export function ValidationBar({
               <p className="text-sm font-semibold leading-tight text-zinc-900 dark:text-zinc-100">
                 GeDoc 3.0 · {moduleAcronym} · {schoolYear}
               </p>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">Gestión Docente 3.0 · PC.01-POC.02 F1</p>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                Gestión Docente 3.0 · <span className="font-medium text-amber-700/90 dark:text-amber-300/90">Tarja 3.0</span> · PC.01-POC.02 F1
+              </p>
             </div>
           </div>
         </div>

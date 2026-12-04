@@ -335,6 +335,8 @@ export async function generateMoodleMbz(
   <sequence>${sec.cmids.join(",")}</sequence>
   <visible>1</visible>
   <availabilityjson>$@NULL@$</availabilityjson>
+  <component>$@NULL@$</component>
+  <itemid>$@NULL@$</itemid>
   <timemodified>${ts}</timemodified>
 </section>`
     );
@@ -349,7 +351,7 @@ export async function generateMoodleMbz(
     zip.file(
       `${dir}/module.xml`,
       `<?xml version="1.0" encoding="UTF-8"?>
-<module id="${act.cmid}" version="2022112800">
+<module id="${act.cmid}" version="2024100700">
   <modulename>${act.moduleName}</modulename>
   <sectionid>${act.sectionId}</sectionid>
   <sectionnumber>${act.sectionNumber}</sectionnumber>
@@ -369,6 +371,8 @@ export async function generateMoodleMbz(
   <completionexpected>0</completionexpected>
   <availability>$@NULL@$</availability>
   <showdescription>1</showdescription>
+  <downloadcontent>1</downloadcontent>
+  <lang>$@NULL@$</lang>
 </module>`
     );
     zip.file(`${dir}/inforef.xml`, `<?xml version="1.0" encoding="UTF-8"?><inforef></inforef>`);
@@ -420,6 +424,7 @@ export async function generateMoodleMbz(
     <questiondecimalpoints>-1</questiondecimalpoints>
     <reviewattempt>69888</reviewattempt>
     <reviewcorrectness>4352</reviewcorrectness>
+    <reviewmaxmarks>4352</reviewmaxmarks>
     <reviewmarks>4352</reviewmarks>
     <reviewspecificfeedback>4352</reviewspecificfeedback>
     <reviewgeneralfeedback>4352</reviewgeneralfeedback>
@@ -442,6 +447,7 @@ export async function generateMoodleMbz(
     <completionattemptsexhausted>0</completionattemptsexhausted>
     <completionminattempts>0</completionminattempts>
     <allowofflineattempts>0</allowofflineattempts>
+    <quiz_grade_items></quiz_grade_items>
     <question_instances></question_instances>
     <sections><section id="${10000 + act.instanceId}"><firstslot>1</firstslot><heading></heading><shufflequestions>0</shufflequestions></section></sections>
     <feedbacks></feedbacks>
@@ -484,7 +490,12 @@ export async function generateMoodleMbz(
     <maxattempts>-1</maxattempts>
     <markingworkflow>0</markingworkflow>
     <markingallocation>0</markingallocation>
+    <markinganonymous>0</markinganonymous>
     <preventsubmissionnotingroup>0</preventsubmissionnotingroup>
+    <activity></activity>
+    <activityformat>1</activityformat>
+    <timelimit>0</timelimit>
+    <submissionattachments>0</submissionattachments>
     <userflags></userflags>
     <submissions></submissions>
     <grades></grades>
@@ -551,7 +562,9 @@ export async function generateMoodleMbz(
   <requested>0</requested>
   <showactivitydates>1</showactivitydates>
   <showcompletionconditions>1</showcompletionconditions>
+  <pdfexportfont>$@NULL@$</pdfexportfont>
   <enablecompletion>1</enablecompletion>
+  <completionstartonenrol>0</completionstartonenrol>
   <completionnotify>0</completionnotify>
   <category id="1"><name>CIFP Los Gladiolos</name><description></description></category>
   <tags></tags>
@@ -648,10 +661,10 @@ export async function generateMoodleMbz(
 <moodle_backup>
   <information>
     <name>${escXml(`${shortname}_aula.mbz`)}</name>
-    <moodle_version>2022112800</moodle_version>
-    <moodle_release>4.1</moodle_release>
-    <backup_version>2022112800</backup_version>
-    <backup_release>4.1</backup_release>
+    <moodle_version>2024100700</moodle_version>
+    <moodle_release>4.5</moodle_release>
+    <backup_version>2024100700</backup_version>
+    <backup_release>4.5</backup_release>
     <backup_date>${ts}</backup_date>
     <mnet_remoteusers>0</mnet_remoteusers>
     <include_files>0</include_files>

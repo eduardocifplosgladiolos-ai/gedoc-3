@@ -27,7 +27,7 @@ const SLIDES = [
     icon: Sparkles,
     title: "Bienvenido a GeDoc 3.0",
     subtitle: "Gestión Docente 3.0 · CIFP Los Gladiolos",
-    body: "Crea tu Programación Didáctica oficial (PC.01-POC.02 F1) y genera automáticamente tu Aula Virtual en Moodle 5.0 en cuatro pasos, sin crear cuentas ni contraseñas.",
+    body: "Crea tu Programación Didáctica oficial (PC.01-POC.02 F1) y genera automáticamente tu Aula Virtual en Moodle 4.5 en cuatro pasos, sin crear cuentas ni contraseñas.",
     tips: [
       "Todo se guarda automáticamente en tu navegador mientras trabajas.",
       "Puedes exportar tu borrador (.json) en cualquier momento para seguir otro día o compartirlo con tu departamento.",
@@ -63,7 +63,7 @@ const SLIDES = [
     body: "Con un clic obtienes tu programación maquetada con los tres logos oficiales del centro y, además, una copia de seguridad lista para restaurar en el CAMPUS.",
     tips: [
       "El archivo .odt abre directo en LibreOffice Writer con tipografía Arial y tablas oficiales.",
-      "El archivo .mbz crea en Moodle las secciones por UT, tareas, cuestionarios y el libro de calificaciones ponderado.",
+      "El archivo .mbz crea en Moodle 4.5 las secciones por UT, tareas, cuestionarios y el libro de calificaciones ponderado.",
     ],
   },
 ] as const;

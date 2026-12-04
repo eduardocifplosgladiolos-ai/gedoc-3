@@ -311,7 +311,7 @@ export function Step4Export({
             className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-3.5 py-2.5 text-xs font-semibold text-emerald-900 hover:bg-emerald-100 disabled:opacity-60"
           >
             <GraduationCap className="h-4 w-4" />
-            Aula Moodle (.mbz)
+            Aula Moodle 4.5 (.mbz)
           </button>
 
           <button
